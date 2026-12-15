@@ -1,11 +1,11 @@
 # بيانات الاتصال الحقيقية
-api/includes/config.php
-api/includes/config.local.php
+includes/config.php
+includes/config.local.php
 .env
 
 # صور المستخدمين
-api/uploads/*
-!api/uploads/.htaccess
+uploads/*
+!uploads/.htaccess
 
 # نسخ قاعدة البيانات
 *.sql
