@@ -50,8 +50,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 page_header('دخول', 'login.php');
 ?>
-<section class="wrap form-page narrow">
-    <h1>تسجيل الدخول</h1>
+<section class="account flush">
+    <div class="account-form">
+    <h1 class="stitched">تسجيل الدخول</h1>
     <p>ليس لديك حساب؟ <a href="register.php">أنشئ حساباً</a></p>
     <?php if ($error_message !== ''): ?>
     <p class="notice error" role="alert"><?php echo e($error_message); ?></p>
@@ -59,10 +60,14 @@ page_header('دخول', 'login.php');
     <form class="form" action="login.php" method="POST">
         <?php echo csrf_field(); ?>
         <div><label for="email">البريد الإلكتروني</label>
-            <input id="email" type="email" name="Email" value="<?php echo e($email); ?>" autocomplete="email" dir="ltr" required></div>
+            <input id="email" type="email" name="Email" value="<?php echo e($email); ?>" autocomplete="email" spellcheck="false" dir="ltr" required></div>
         <div><label for="password">كلمة المرور</label>
             <input id="password" type="password" name="Password" autocomplete="current-password" dir="ltr" required></div>
         <button class="button" type="submit">دخول</button>
     </form>
+    </div>
+    <div class="account-quilt" aria-hidden="true">
+        <?php foreach (array_keys(CITY_COLORS) as $id): ?><span<?php echo city_style($id); ?>><?php echo emblem($id); ?></span><?php endforeach; ?>
+    </div>
 </section>
 <?php page_footer();

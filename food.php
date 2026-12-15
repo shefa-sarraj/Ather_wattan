@@ -6,11 +6,11 @@ city_header($city, 'food.php', 'أكلات ' . trim($city['name']), trim($dishes
 ?>
 <section class="wrap">
     <?php if ($dishes): ?>
-    <p class="section-intro"><?php echo text($dishes[0]['page_description']); ?></p>
+    <p class="lead intro"><?php echo text($dishes[0]['page_description']); ?></p>
     <ul class="dishes">
         <?php foreach ($dishes as $dish): ?>
         <li>
-            <?php echo $dish['image'] ? image('images/' . $dish['image'], trim($dish['dish_name']), '(max-width: 700px) 40vw, 220px') : ''; ?>
+            <?php echo $dish['image'] ? image('images/' . $dish['image'], trim($dish['dish_name']), '370px') : ''; ?>
             <div>
                 <h2><?php echo text($dish['dish_name']); ?></h2>
                 <p><?php echo text($dish['dish_description']); ?></p>

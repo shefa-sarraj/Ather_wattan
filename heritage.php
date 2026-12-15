@@ -11,19 +11,18 @@ city_header($city, 'heritage.php', 'تراث ' . trim($city['name']), (string) (
 ?>
 <?php foreach ($groups as $title => $group): ?>
 <section class="wrap heritage-group">
-    <div class="heritage-head">
-        <h2><?php echo text($title); ?></h2>
-        <p><?php echo text($group['description']); ?></p>
-    </div>
-    <div class="heritage-items">
+    <h2 class="stitched"><?php echo text($title); ?></h2>
+    <p class="lead"><?php echo text($group['description']); ?></p>
+    <div class="things">
         <?php foreach ($group['items'] as $item): ?>
-        <figure>
-            <?php echo $item['image'] ? image('images/' . $item['image'], trim($item['heritage_title']), '(max-width: 700px) 90vw, 380px') : ''; ?>
-            <figcaption>
+        <?php $path = $item['image'] ? 'images/' . $item['image'] : ''; ?>
+        <article class="thing<?php echo $path !== '' && image_width($path) < 600 ? ' small' : ''; ?>">
+            <?php echo $path !== '' ? image($path, trim($item['heritage_title']), '(max-width: 620px) 92vw, 640px') : ''; ?>
+            <div>
                 <h3><?php echo text($item['heritage_title']); ?></h3>
                 <p><?php echo text($item['heritage_description']); ?></p>
-            </figcaption>
-        </figure>
+            </div>
+        </article>
         <?php endforeach; ?>
     </div>
 </section>

@@ -75,13 +75,18 @@ $statuses = ['pending' => 'قيد المراجعة', 'approved' => 'منشورة
 
 page_header('شارك تراثك', 'sharing_history.php');
 ?>
-<section class="wrap form-page">
-    <h1>شارك تراثك</h1>
-    <p>اكتب حكاية أو وصفة، أو ارفع صورة. نراجع كل مشاركة قبل نشرها.</p>
+<section class="page-top field red edged">
+    <div class="wrap">
+        <h1 class="stitched">شارك تراثك</h1>
+        <p class="lead">اكتب حكاية أو وصفة، أو ارفع صورة. نراجع كل مشاركة قبل نشرها.</p>
+    </div>
+</section>
+<section class="wrap after-field">
     <?php if ($message !== ''): ?>
     <p class="notice<?php echo $message_type === 'error' ? ' error' : ''; ?>" role="<?php echo $message_type === 'error' ? 'alert' : 'status'; ?>"><?php echo e($message); ?></p>
     <?php endif; ?>
-    <form class="form" method="POST" action="sharing_history.php" enctype="multipart/form-data">
+    <div class="share-layout">
+    <form class="form" id="share-form" method="POST" action="sharing_history.php" enctype="multipart/form-data">
         <?php echo csrf_field(); ?>
         <fieldset>
             <legend>نوع التراث</legend>
@@ -98,7 +103,7 @@ page_header('شارك تراثك', 'sharing_history.php');
                 <?php endforeach; ?>
             </select></div>
         <div><label for="story">النص أو الحكاية</label>
-            <textarea id="story" name="story_text" rows="8" maxlength="10000"><?php echo e($story_text); ?></textarea></div>
+            <textarea id="story" name="story_text" rows="9" autocomplete="off" maxlength="10000"><?php echo e($story_text); ?></textarea></div>
         <div><label for="fileInput">صورة (اختيارية إذا كتبت نصاً)</label>
             <input type="file" name="fileInput" id="fileInput" accept="image/jpeg,image/png,image/webp" aria-describedby="file-note">
             <p class="hint" id="file-note">JPG أو PNG أو WebP، حتى 5 ميغابايت.</p>
@@ -111,11 +116,12 @@ page_header('شارك تراثك', 'sharing_history.php');
         <ul class="link-list">
             <?php foreach ($mine as $row): ?>
             <li><strong><?php echo e($row['content_type']); ?> من <?php echo text($row['city_name']); ?></strong>
-                <span><?php echo date('d/m/Y', strtotime($row['created_at'])); ?>،
+                <span><?php echo date_tag($row['created_at']); ?>،
                     <b class="status-<?php echo e($row['status']); ?>"><?php echo $statuses[$row['status']]; ?></b><?php echo $row['review_note'] ? ': ' . e($row['review_note']) : ''; ?></span></li>
             <?php endforeach; ?>
         </ul>
     </div>
     <?php endif; ?>
+    </div>
 </section>
 <?php page_footer();

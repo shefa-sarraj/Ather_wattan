@@ -45,8 +45,9 @@ $contributions = db_query(
 )->fetch_all(MYSQLI_ASSOC);
 page_header('مراجعة المشاركات', 'admin.php');
 ?>
-<section class="wrap page-head">
-    <h1>مراجعة المشاركات</h1>
+<section class="page-top field edged">
+    <div class="wrap">
+    <h1 class="stitched">مراجعة المشاركات</h1>
     <nav class="tabs" aria-label="حالة المشاركات">
         <?php foreach ($statuses as $key => $label): ?>
         <a href="admin.php?status=<?php echo $key; ?>"<?php echo $key === $status ? ' aria-current="page"' : ''; ?>><?php echo $label; ?> (<?php echo (int) ($counts[$key] ?? 0); ?>)</a>
@@ -55,13 +56,14 @@ page_header('مراجعة المشاركات', 'admin.php');
     <?php if ($message !== ''): ?>
     <p class="notice" role="status"><?php echo e($message); ?></p>
     <?php endif; ?>
+    </div>
 </section>
-<div class="wrap">
+<div class="wrap after-field">
     <?php foreach ($contributions as $row): ?>
     <article class="review">
         <div>
             <h2><?php echo e($row['content_type']); ?> من <?php echo text($row['city_name']); ?></h2>
-            <p class="hint">أرسلها <?php echo e($row['username']); ?> في <?php echo date('d/m/Y', strtotime($row['created_at'])); ?></p>
+            <p class="hint">أرسلها <?php echo e($row['username']); ?> في <?php echo date_tag($row['created_at']); ?></p>
             <p><?php echo nl2br(e($row['content'])); ?></p>
             <?php echo $row['image'] ? image($row['image'], 'الصورة المرفقة') : ''; ?>
             <?php if ($row['review_note']): ?><p class="hint">سبب الرفض: <?php echo e($row['review_note']); ?></p><?php endif; ?>
@@ -74,7 +76,7 @@ page_header('مراجعة المشاركات', 'admin.php');
             <?php endif; ?>
             <?php if ($status !== 'rejected'): ?>
             <label for="note-<?php echo (int) $row['id']; ?>">سبب الرفض (يظهر لصاحب المشاركة)</label>
-            <input id="note-<?php echo (int) $row['id']; ?>" name="note" maxlength="255">
+            <input id="note-<?php echo (int) $row['id']; ?>" name="note" maxlength="255" autocomplete="off">
             <button class="button quiet" name="decision" value="rejected">رفض المشاركة</button>
             <?php endif; ?>
         </form>

@@ -19,6 +19,17 @@ document.querySelectorAll('[data-filter]').forEach(input => {
     const items = [...document.querySelectorAll(`${selector} > li`)];
     const kind = document.querySelector(`[data-filter-kind="${selector}"]`);
     const empty = document.querySelector(`[data-empty="${selector}"]`);
+    // البحث محفوظ في الرابط، فيبقى عند الرجوع أو مشاركة الصفحة
+    const params = new URLSearchParams(location.search);
+    input.value = params.get('q') ?? '';
+    if (kind) kind.value = params.get('kind') ?? '';
+    const remember = () => {
+        const next = new URLSearchParams();
+        if (input.value.trim()) next.set('q', input.value.trim());
+        if (kind && kind.value) next.set('kind', kind.value);
+        const query = next.toString();
+        history.replaceState(null, '', location.pathname + (query ? `?${query}` : ''));
+    };
     const apply = () => {
         const query = normalize(input.value);
         items.forEach(item => {
@@ -27,8 +38,8 @@ document.querySelectorAll('[data-filter]').forEach(input => {
         });
         empty.hidden = items.some(item => !item.hidden);
     };
-    input.addEventListener('input', apply);
-    if (kind) kind.addEventListener('change', apply);
+    input.addEventListener('input', () => { apply(); remember(); });
+    if (kind) kind.addEventListener('change', () => { apply(); remember(); });
     apply();
 });
 
@@ -66,3 +77,22 @@ if (fileInput) {
         if (!preview.hidden) preview.src = URL.createObjectURL(file);
     });
 }
+
+// التنبيه قبل ترك مشاركة غير مرسلة
+const shareForm = document.getElementById('share-form');
+if (shareForm) {
+    let unsaved = false;
+    shareForm.addEventListener('input', () => { unsaved = true; });
+    shareForm.addEventListener('submit', () => { unsaved = false; });
+    addEventListener('beforeunload', event => { if (unsaved) event.preventDefault(); });
+}
+
+// إظهار أن الإرسال بدأ
+document.querySelectorAll('.form').forEach(form => form.addEventListener('submit', event => {
+    if (event.submitter) event.submitter.setAttribute('aria-busy', 'true');
+}));
+addEventListener('pageshow', () => document.querySelectorAll('[aria-busy]').forEach(button => button.removeAttribute('aria-busy')));
+
+// التواريخ بأسماء الشهور المحلية
+const dates = new Intl.DateTimeFormat('ar-PS', { dateStyle: 'long', timeZone: 'UTC' });
+document.querySelectorAll('time').forEach(time => { time.textContent = dates.format(new Date(time.dateTime)); });

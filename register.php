@@ -49,8 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 page_header('إنشاء حساب', 'login.php');
 ?>
-<section class="wrap form-page narrow">
-    <h1>إنشاء حساب</h1>
+<section class="account flush">
+    <div class="account-form">
+    <h1 class="stitched">إنشاء حساب</h1>
     <?php if ($registered): ?>
     <p class="notice" role="status">تم إنشاء الحساب. يمكنك الآن <a href="login.php">تسجيل الدخول</a> ومشاركة تراثك.</p>
     <?php else: ?>
@@ -61,9 +62,9 @@ page_header('إنشاء حساب', 'login.php');
     <form class="form" action="register.php" method="POST">
         <?php echo csrf_field(); ?>
         <div><label for="username">الاسم الذي يظهر مع مشاركاتك</label>
-            <input id="username" type="text" name="username" maxlength="100" value="<?php echo e($username); ?>" autocomplete="username" required></div>
+            <input id="username" type="text" name="username" maxlength="100" value="<?php echo e($username); ?>" autocomplete="username" spellcheck="false" required></div>
         <div><label for="email">البريد الإلكتروني</label>
-            <input id="email" type="email" name="email" value="<?php echo e($email); ?>" autocomplete="email" dir="ltr" required></div>
+            <input id="email" type="email" name="email" value="<?php echo e($email); ?>" autocomplete="email" spellcheck="false" dir="ltr" required></div>
         <div><label for="password">كلمة المرور</label>
             <input id="password" type="password" name="password" minlength="8" autocomplete="new-password" dir="ltr" aria-describedby="password-hint" required>
             <p class="hint" id="password-hint">8 أحرف على الأقل.</p></div>
@@ -72,5 +73,9 @@ page_header('إنشاء حساب', 'login.php');
         <button class="button" type="submit">إنشاء حساب</button>
     </form>
     <?php endif; ?>
+    </div>
+    <div class="account-quilt" aria-hidden="true">
+        <?php foreach (array_keys(CITY_COLORS) as $id): ?><span<?php echo city_style($id); ?>><?php echo emblem($id); ?></span><?php endforeach; ?>
+    </div>
 </section>
 <?php page_footer();
