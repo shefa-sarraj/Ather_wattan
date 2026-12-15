@@ -36,7 +36,7 @@ UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
 includes/   shared layout, database, login and upload code
 assets/     stylesheet, script and optimized images
 database/   schema, content and updates
-tools/      image optimizer
+tools/      image optimizer, emblem and paper artwork generators
 images/ media/   original images
 ```
 

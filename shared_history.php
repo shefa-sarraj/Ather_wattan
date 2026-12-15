@@ -12,17 +12,18 @@ $contributions = db_query(
 )->fetch_all(MYSQLI_ASSOC);
 page_header('مشاركات الناس', 'shared_history.php', 'حكايات ووصفات وصور شاركها زوار أثر وطن.');
 ?>
-<section class="page-top field red edged">
+<section class="page-top">
     <div class="wrap">
-        <h1 class="stitched">مشاركات الناس</h1>
+        <?php echo olive('page-olive'); ?>
+        <h1>مشاركات الناس</h1>
         <p class="lead">حكايات ووصفات وصور من بيوت أصحابها.</p>
     </div>
 </section>
-<div class="wrap after-field">
+<div class="wrap page-body">
 <?php if ($contributions): ?>
 <div class="contributions">
     <?php foreach ($contributions as $row): ?>
-    <article<?php echo city_style($row['city_id']); ?>>
+    <article>
         <?php echo $row['image'] ? image($row['image'], $row['content_type'] . ' من ' . trim($row['city_name'])) : ''; ?>
         <div>
         <h2><?php echo e($row['content_type']); ?> من <?php echo text($row['city_name']); ?></h2>
@@ -37,7 +38,7 @@ page_header('مشاركات الناس', 'shared_history.php', 'حكايات و�
     <?php echo emblem(9); ?>
     <div>
         <h2>لم تُنشر أي مشاركة بعد</h2>
-        <p>اكتب وصفة أو حكاية من بيتكم، وتكون أول غرزة هنا.</p>
+        <p>اكتب وصفة أو حكاية من بيتكم، وتكون أول مشاركة هنا.</p>
         <a class="button" href="sharing_history.php">شارك تراثك</a>
     </div>
 </div>

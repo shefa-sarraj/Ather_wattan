@@ -45,9 +45,9 @@ $contributions = db_query(
 )->fetch_all(MYSQLI_ASSOC);
 page_header('مراجعة المشاركات', 'admin.php');
 ?>
-<section class="page-top field edged">
+<section class="page-top">
     <div class="wrap">
-    <h1 class="stitched">مراجعة المشاركات</h1>
+    <h1>مراجعة المشاركات</h1>
     <nav class="tabs" aria-label="حالة المشاركات">
         <?php foreach ($statuses as $key => $label): ?>
         <a href="admin.php?status=<?php echo $key; ?>"<?php echo $key === $status ? ' aria-current="page"' : ''; ?>><?php echo $label; ?> (<?php echo (int) ($counts[$key] ?? 0); ?>)</a>
@@ -58,7 +58,7 @@ page_header('مراجعة المشاركات', 'admin.php');
     <?php endif; ?>
     </div>
 </section>
-<div class="wrap after-field">
+<div class="wrap page-body">
     <?php foreach ($contributions as $row): ?>
     <article class="review">
         <div>

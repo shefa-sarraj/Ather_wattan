@@ -49,9 +49,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 page_header('إنشاء حساب', 'login.php');
 ?>
-<section class="account flush">
+<section class="account">
+    <?php echo olive('account-olive') . olive('account-olive end'); ?>
     <div class="account-form">
-    <h1 class="stitched">إنشاء حساب</h1>
+    <div class="rule"><?php echo emblem(4); ?></div>
+    <h1>إنشاء حساب</h1>
     <?php if ($registered): ?>
     <p class="notice" role="status">تم إنشاء الحساب. يمكنك الآن <a href="login.php">تسجيل الدخول</a> ومشاركة تراثك.</p>
     <?php else: ?>
@@ -73,9 +75,6 @@ page_header('إنشاء حساب', 'login.php');
         <button class="button" type="submit">إنشاء حساب</button>
     </form>
     <?php endif; ?>
-    </div>
-    <div class="account-quilt" aria-hidden="true">
-        <?php foreach (array_keys(CITY_COLORS) as $id): ?><span<?php echo city_style($id); ?>><?php echo emblem($id); ?></span><?php endforeach; ?>
     </div>
 </section>
 <?php page_footer();

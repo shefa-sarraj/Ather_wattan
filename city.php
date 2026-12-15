@@ -4,9 +4,10 @@ require_once __DIR__ . '/includes/layout.php';
 $cities = db_query($conn, 'SELECT id, name, region, cover_image FROM cities ORDER BY id')->fetch_all(MYSQLI_ASSOC);
 page_header('المدن', 'city.php', 'مدن فلسطين: تاريخها وأكلاتها وتراثها وقصصها الشعبية.');
 ?>
-<section class="page-top field edged">
+<section class="page-top">
     <div class="wrap">
-        <h1 class="stitched">مدن فلسطين</h1>
+        <?php echo olive('page-olive'); ?>
+        <h1>مدن فلسطين</h1>
         <p class="lead">اختر مدينة، وادخل إلى تاريخها وأكلاتها وتراثها وقصصها.</p>
         <div class="filters">
             <div><label for="city-search">ابحث عن مدينة</label>
@@ -14,13 +15,13 @@ page_header('المدن', 'city.php', 'مدن فلسطين: تاريخها وأ�
         </div>
     </div>
 </section>
-<div class="wrap after-field">
-    <ul class="cities" id="cities">
+<div class="wrap page-body">
+    <ul class="cards" id="cities">
         <?php foreach ($cities as $index => $city): ?>
         <li data-text="<?php echo text($city['name']) . ' ' . text($city['region']); ?>">
-            <a class="city-tile" href="about.php?id=<?php echo (int) $city['id']; ?>"<?php echo city_style($city['id']); ?>>
-                <?php echo image('images/' . $city['cover_image'], '', '(max-width: 1100px) 46vw, 310px', $index < 4); ?>
-                <span><b class="stitched"><?php echo text($city['name']); ?></b><small><?php echo text($city['region']); ?></small><?php echo emblem((int) $city['id']); ?></span>
+            <a class="card" href="about.php?id=<?php echo (int) $city['id']; ?>">
+                <?php echo image('images/' . $city['cover_image'], '', '(max-width: 1080px) 46vw, 280px', $index < 4); ?>
+                <div class="card-text"><h2><?php echo text($city['name']); ?></h2><p><?php echo text($city['region']); ?></p><?php echo arrow(); ?></div>
             </a>
         </li>
         <?php endforeach; ?>

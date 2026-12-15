@@ -5,9 +5,10 @@ $landmarks = db_query($conn, 'SELECT * FROM landmarks ORDER BY id')->fetch_all(M
 $kinds = array_unique(array_column($landmarks, 'kind'));
 page_header('المعالم', 'landmarks.php', 'أبرز المعالم الدينية والتاريخية في المدن الفلسطينية.');
 ?>
-<section class="page-top field edged">
+<section class="page-top">
     <div class="wrap">
-        <h1 class="stitched">معالم فلسطين</h1>
+        <?php echo olive('page-olive'); ?>
+        <h1>معالم فلسطين</h1>
         <p class="lead">مساجد وكنائس وقلاع وبلدات قديمة، كل واحد منها شاهد على زمن.</p>
         <div class="filters">
             <div><label for="landmark-search">ابحث عن معلم أو مدينة</label>
@@ -22,16 +23,16 @@ page_header('المعالم', 'landmarks.php', 'أبرز المعالم الدي
         </div>
     </div>
 </section>
-<div class="wrap after-field">
-    <ul class="models" id="landmarks">
+<div class="wrap page-body">
+    <ul class="cards three" id="landmarks">
         <?php foreach ($landmarks as $landmark): ?>
         <li data-text="<?php echo e($landmark['name'] . ' ' . $landmark['place']); ?>" data-kind="<?php echo e($landmark['kind']); ?>">
-            <a class="model" href="landmark.php?id=<?php echo e($landmark['slug']); ?>"<?php echo city_style($landmark['city_id']); ?>>
-                <div class="model-stage"><?php echo $landmark['model_image'] ? image($landmark['model_image'], '', '(max-width: 620px) 80vw, 360px') : 'صورة المجسّم قيد الإضافة'; ?></div>
-                <div class="model-text">
+            <a class="card" href="landmark.php?id=<?php echo e($landmark['slug']); ?>">
+                <div class="sketch"><?php echo $landmark['model_image'] ? image($landmark['model_image'], '', '(max-width: 620px) 80vw, 360px') : 'صورة المجسّم قيد الإضافة'; ?></div>
+                <div class="card-text">
                     <h2><?php echo e($landmark['name']); ?></h2>
                     <p class="place"><?php echo e($landmark['place']); ?></p>
-                    <p><?php echo e($landmark['summary']); ?></p>
+                    <p><?php echo e($landmark['summary']); ?></p><?php echo arrow(); ?>
                 </div>
             </a>
         </li>

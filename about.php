@@ -11,6 +11,7 @@ city_header($city, 'about.php', trim($city['name']), $history);
         <?php echo $history !== '' ? rich_text(split_paragraphs($history)) : '<p>لم نكتب عن هذه المدينة بعد. إن كنت من أهلها، <a href="sharing_history.php">شاركنا حكايتها</a>.</p>'; ?>
     </article>
     <aside>
+        <?php echo city_map([$city['id'] => $city['name']], (int) $city['id']); ?>
         <?php echo video_link($city['video_link'], trim($city['video_title'] ?? '') ?: 'فيديو عن المدينة'); ?>
         <?php if ($landmarks): ?>
         <h2>من معالمها</h2>

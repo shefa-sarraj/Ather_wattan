@@ -4,22 +4,20 @@
 // ضع روابط حسابات الموقع هنا لتظهر في الفوتر، مثال: 'انستغرام' => 'https://instagram.com/...'
 const SOCIAL_LINKS = [];
 
-// لون كل مدينة. الرموز المطرّزة في tools/build-emblems.php بنفس الأرقام.
-const CITY_COLORS = [
-    1 => '#8c5c04', 2 => '#0a5f86', 3 => '#1f6347', 4 => '#233a7a', 5 => '#55691d', 6 => '#2f6f3a', 7 => '#b84a00', 8 => '#513f8f',
-    9 => '#a8285a', 10 => '#5d6118', 11 => '#8a6410', 12 => '#642a62', 13 => '#3a5f7d', 14 => '#a03c26', 15 => '#0b6b74', 16 => '#b1151c',
-];
-
-/** خاصية style تلوّن العنصر بلون مدينته. */
-function city_style($id): string
-{
-    return isset(CITY_COLORS[(int) $id]) ? ' style="--c:' . CITY_COLORS[(int) $id] . '"' : '';
-}
-
 /** رمز المدينة المطرّز. */
 function emblem(int $city_id): string
 {
     return '<svg class="emblem" viewBox="0 0 170 170" fill="none" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><use href="' . asset('assets/emblems.svg') . '#c' . $city_id . '"/></svg>';
+}
+
+function arrow(): string
+{
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m6-6-6 6 6 6"/></svg>';
+}
+
+function olive(string $class): string
+{
+    return '<img class="' . $class . '" src="' . asset('assets/olive.svg') . '" alt="" width="440" height="500">';
 }
 
 /** العرض الأصلي للصورة بالبكسل، لنعرض الصغيرة بحجم يناسبها. */
@@ -156,11 +154,11 @@ function page_header(string $title, string $active = '', string $description = '
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo e($title); ?> | أثر وطن</title>
     <meta name="description" content="<?php echo e(mb_strimwidth($description, 0, 160, '…')); ?>">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f3ead9">
     <link rel="icon" type="image/webp" href="<?php echo e(image_url('images/logos.png', 480)); ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght,ELGR,ELSH@700,1,2&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Markazi+Text:wght@500..700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
     <link rel="stylesheet" href="<?php echo asset('assets/app.css'); ?>">
     <script src="<?php echo asset('assets/app.js'); ?>" defer></script>
 </head>
@@ -168,7 +166,7 @@ function page_header(string $title, string $active = '', string $description = '
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="site-header">
     <div class="wrap">
-        <a class="brand" href="index.php"><?php echo image('images/logos.png', 'أثر وطن', '100px', true); ?></a>
+        <a class="brand" href="index.php"><?php echo image('images/logos.png', 'أثر وطن', '110px', true); ?></a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
         <nav id="site-nav" aria-label="القائمة الرئيسية">
             <ul>
@@ -188,7 +186,7 @@ function page_header(string $title, string $active = '', string $description = '
                 <?php else: ?>
                 <li><a href="login.php"<?php echo $active === 'login.php' ? ' aria-current="page"' : ''; ?>>دخول</a></li>
                 <?php endif; ?>
-                <li><a class="button" href="sharing_history.php">شارك تراثك</a></li>
+                <li><a class="button" href="sharing_history.php">شارك تراثك <?php echo arrow(); ?></a></li>
             </ul>
         </nav>
     </div>
@@ -201,10 +199,12 @@ function page_footer(): void
 {
     ?>
 </main>
-<footer class="site-footer field">
+<footer class="site-footer">
     <div class="wrap">
+        <div class="rule"><?php echo emblem(4); ?></div>
+        <div class="footer-body">
         <div>
-            <p class="footer-title stitched" translate="no">أثر وطن</p>
+            <p class="footer-title" translate="no">أثر وطن</p>
             <p>نجمع حكايات المدن الفلسطينية ومعالمها وأكلاتها وحرفها في مكان واحد.</p>
         </div>
         <nav aria-label="روابط الفوتر">
@@ -218,6 +218,7 @@ function page_footer(): void
                 <?php endforeach; ?>
             </ul>
         </nav>
+        </div>
         <p class="fine">بعض صور الموقع توضيحية ومولّدة بالذكاء الاصطناعي. © 2026 أثر وطن</p>
     </div>
 </footer>
@@ -230,7 +231,7 @@ function not_found(string $message, string $back, string $label): void
 {
     http_response_code(404);
     page_header($message);
-    echo '<section class="wrap empty after-field"><h1 class="stitched">' . e($message) . '</h1><p>ربما تغيّر الرابط أو كُتب بشكل غير صحيح.</p><a class="button" href="' . e($back) . '">' . e($label) . '</a></section>';
+    echo '<section class="wrap empty section"><h1>' . e($message) . '</h1><p>ربما تغيّر الرابط أو كُتب بشكل غير صحيح.</p><a class="button" href="' . e($back) . '">' . e($label) . '</a></section>';
     page_footer();
     exit;
 }

@@ -75,13 +75,14 @@ $statuses = ['pending' => 'قيد المراجعة', 'approved' => 'منشورة
 
 page_header('شارك تراثك', 'sharing_history.php');
 ?>
-<section class="page-top field red edged">
+<section class="page-top">
     <div class="wrap">
-        <h1 class="stitched">شارك تراثك</h1>
+        <?php echo olive('page-olive'); ?>
+        <h1>شارك تراثك</h1>
         <p class="lead">اكتب حكاية أو وصفة، أو ارفع صورة. نراجع كل مشاركة قبل نشرها.</p>
     </div>
 </section>
-<section class="wrap after-field">
+<section class="wrap page-body">
     <?php if ($message !== ''): ?>
     <p class="notice<?php echo $message_type === 'error' ? ' error' : ''; ?>" role="<?php echo $message_type === 'error' ? 'alert' : 'status'; ?>"><?php echo e($message); ?></p>
     <?php endif; ?>

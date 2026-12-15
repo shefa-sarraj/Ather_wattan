@@ -2,6 +2,7 @@
 // الجزء المشترك بين صفحات المدينة الأربع: الغلاف والتبويبات والتنقل بين المدن.
 require_once dirname(__DIR__) . '/connection.php';
 require_once __DIR__ . '/layout.php';
+require_once __DIR__ . '/map.php';
 
 function load_city(mysqli $conn): array
 {
@@ -17,38 +18,38 @@ function city_header(array $city, string $page, string $title, string $descripti
     $tabs = ['about.php' => 'عن المدينة', 'food.php' => 'أكلاتها', 'heritage.php' => 'تراثها', 'stories.php' => 'قصصها'];
     page_header($title, 'city.php', $description);
     ?>
-<section class="field edged"<?php echo city_style($city['id']); ?>>
+<section class="city-top">
     <div class="wrap">
-        <div class="city-top">
+        <div class="city-title">
+            <?php echo emblem((int) $city['id']); ?>
             <div>
-                <h1 class="stitched"><?php echo text($city['name']); ?></h1>
+                <h1><?php echo text($city['name']); ?></h1>
                 <p class="lead"><?php echo text($city['region']); ?></p>
             </div>
-            <?php echo emblem((int) $city['id']); ?>
-            <?php echo image('images/' . $city['cover_image'], 'مدينة ' . trim($city['name']), '(max-width: 620px) 92vw, 380px', true); ?>
         </div>
-        <nav class="tabs" aria-label="أقسام المدينة">
-            <?php foreach ($tabs as $href => $label): ?>
-            <a href="<?php echo $href; ?>?id=<?php echo (int) $city['id']; ?>"<?php echo $href === $page ? ' aria-current="page"' : ''; ?>><?php echo $label; ?></a>
-            <?php endforeach; ?>
-        </nav>
+        <?php echo str_replace('<img ', '<img class="city-photo" ', image('images/' . $city['cover_image'], 'مدينة ' . trim($city['name']), '(max-width: 620px) 92vw, 520px', true)); ?>
     </div>
+    <nav class="wrap tabs" aria-label="أقسام المدينة">
+        <?php foreach ($tabs as $href => $label): ?>
+        <a href="<?php echo $href; ?>?id=<?php echo (int) $city['id']; ?>"<?php echo $href === $page ? ' aria-current="page"' : ''; ?>><?php echo $label; ?></a>
+        <?php endforeach; ?>
+    </nav>
 </section>
-<div class="after-field"<?php echo city_style($city['id']); ?>>
+<div class="city-body">
     <?php
 }
 
 function city_footer(mysqli $conn, array $city, string $page): void
 {
-    $next = db_query($conn, 'SELECT id, name FROM cities ORDER BY id <= ?, id LIMIT 1', 'i', [$city['id']])->fetch_assoc();
+    $next = db_query($conn, 'SELECT id, name FROM cities WHERE id = ?', 'i', [next_on_route((int) $city['id'])])->fetch_assoc();
     ?>
 </div>
-<div class="field"<?php echo city_style($next['id']); ?>>
-    <a class="wrap next-city" href="<?php echo $page; ?>?id=<?php echo (int) $next['id']; ?>">
-        <?php echo emblem((int) $next['id']); ?>
-        <span><small>المدينة التالية</small><b class="stitched"><?php echo text($next['name']); ?></b></span>
-    </a>
-</div>
+<?php if ($next): ?>
+<a class="wrap next-city" href="<?php echo $page; ?>?id=<?php echo (int) $next['id']; ?>">
+    <span><small>المحطة التالية على الطريق</small><b><?php echo text($next['name']); ?></b></span>
+    <?php echo arrow(); ?>
+</a>
+<?php endif; ?>
     <?php
     page_footer();
 }
