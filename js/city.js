@@ -15,6 +15,12 @@ fetch('get_cities.php')
         container.innerHTML = '<p style="text-align:center; color:red;">حدث خطأ في تحميل المدن</p>';
     });
 
+// منع تنفيذ أي HTML قادم من البيانات
+function escapeHtml(value) {
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(value).replace(/[&<>"']/g, ch => map[ch]);
+}
+
 function createCards() {
     container.innerHTML = ''; // تفريغ الحاوية
 
@@ -27,17 +33,22 @@ function createCards() {
         if (index === 2) card.classList.add("right");
 
         // تحديد مسار الصورة
-        const imgSrc = city.cover_image ? `images/${city.cover_image}` : 'images/default-city.jpg';
-
+// تحديد مسار الصورة
+// تنظيف المسار لعدم تكرار كلمة images/
+        let imgName = city.cover_image || '';
+        if (imgName.startsWith('images/')) {
+            imgName = imgName.replace('images/', '');
+        }
+        const imgSrc = imgName ? `images/${imgName}` : 'images/default-city.jpg';
         card.innerHTML = `
             <div class="city-img-frame">
-                <img src="${imgSrc}" class="city-image" alt="${city.name}">
+                <img src="${escapeHtml(imgSrc)}" class="city-image" alt="${escapeHtml(city.name)}">
                 <img src="images/decoration.png" class="gate-frame">
             </div>
-            <h3>${city.name}</h3>
-            <p>${city.region || 'مدينة فلسطينية'}</p>
-            <a class="explore-btn" href="about.php?id=${city.id}">
-    أدخل إلى ${city.name}
+            <h3>${escapeHtml(city.name)}</h3>
+            <p>${escapeHtml(city.region || 'مدينة فلسطينية')}</p>
+            <a class="explore-btn" href="about.php?id=${Number(city.id)}">
+    أدخل إلى ${escapeHtml(city.name)}
             </a>
         `;
 

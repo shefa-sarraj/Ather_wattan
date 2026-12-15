@@ -1,6 +1,5 @@
 <?php
-session_start();
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 // جلب جميع المشاركات المقبولة فقط (approved)
 $sql = "SELECT uc.*, c.name as city_name, u.username 
@@ -9,7 +8,7 @@ $sql = "SELECT uc.*, c.name as city_name, u.username
         JOIN users u ON uc.user_id = u.id
         WHERE uc.status = 'approved'
         ORDER BY uc.created_at DESC";
-$result = $conn->query($sql);
+$result = db_query($conn, $sql);
 ?>
 
 <!DOCTYPE html>
@@ -62,20 +61,20 @@ $result = $conn->query($sql);
     <div class="card-content">
         <h1 class="hero-title">
             <span class="highlight-red">شكراً لك</span> 
-            يا <?php echo htmlspecialchars($row['username']); ?>
+            يا <?php echo e($row['username']); ?>
         </h1>
         <p class="main-paragraph">
-            <b>تم استقبال مشاركتك الثرية القيمة في <span class="highlight-red">"<?php echo htmlspecialchars($row['city_name']); ?>"</span>
+            <b>تم استقبال مشاركتك الثرية القيمة في <span class="highlight-red">"<?php echo e($row['city_name']); ?>"</span>
             <br>أثرك الآن محفور في ذاكرة الوطن</b>
         </p>
         
         <!-- هاي القسم لازم يكون داخل card-content -->
         <div class="contribution-details">
-            <p><strong>نوع التراث:</strong> <?php echo htmlspecialchars($row['content_type']); ?></p>
-            <p><strong>المحتوى:</strong> <?php echo nl2br(htmlspecialchars(substr($row['content'], 0, 200))); ?>...</p>
+            <p><strong>نوع التراث:</strong> <?php echo e($row['content_type']); ?></p>
+            <p><strong>المحتوى:</strong> <?php echo nl2br(e(mb_substr($row['content'], 0, 200))); ?>...</p>
             <?php if($row['image']): ?>
                 <div class="contribution-image">
-                    <img src="<?php echo $row['image']; ?>" alt="مشاركة" style="max-width: 200px; border-radius: 10px; margin-top: 10px;">
+                    <img src="<?php echo e($row['image']); ?>" alt="مشاركة" style="max-width: 200px; border-radius: 10px; margin-top: 10px;">
                 </div>
             <?php endif; ?>
             <p class="contribution-date"><small>تاريخ الإرسال: <?php echo date('d/m/Y', strtotime($row['created_at'])); ?></small></p>
@@ -85,8 +84,8 @@ $result = $conn->query($sql);
     </div>
     <div class="card-footer">
         <div class="stitch-info">
-            "<?php echo htmlspecialchars($row['content_type']); ?>"<br>
-            غرزة تحكي قصة ثبات <?php echo htmlspecialchars($row['city_name']); ?>
+            "<?php echo e($row['content_type']); ?>"<br>
+            غرزة تحكي قصة ثبات <?php echo e($row['city_name']); ?>
         </div>
         <img src="images/logo.jpeg" alt="torath logo" class="footer-logo">
     </div>

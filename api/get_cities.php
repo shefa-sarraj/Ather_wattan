@@ -1,9 +1,9 @@
 <?php
-header('Content-Type: application/json');
-include 'connection.php';
+header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/connection.php';
 
 $sql = "SELECT * FROM cities";
-$result = $conn->query($sql);
+$result = db_query($conn, $sql);
 $cities = [];
 
 if ($result->num_rows > 0) {

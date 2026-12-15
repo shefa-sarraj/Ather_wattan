@@ -1,21 +1,22 @@
 <?php
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 // الحصول على id المدينة من الرابط
 $city_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 // جلب بيانات المدينة من جدول cities
-$city_sql = "SELECT * FROM cities WHERE id = $city_id";
-$city_result = $conn->query($city_sql);
+$city_sql = "SELECT * FROM cities WHERE id = ?";
+$city_result = db_query($conn, $city_sql, 'i', [$city_id]);
 $city = $city_result->fetch_assoc();
 
 if (!$city) {
-    die("المدينة غير موجودة");
+    http_response_code(404);
+    exit("المدينة غير موجودة");
 }
 
 // جلب المعلومات الإضافية من city_info
-$info_sql = "SELECT * FROM city_info WHERE city_id = $city_id";
-$info_result = $conn->query($info_sql);
+$info_sql = "SELECT * FROM city_info WHERE city_id = ?";
+$info_result = db_query($conn, $info_sql, 'i', [$city_id]);
 $info = $info_result->fetch_assoc();
 
 // دالة لاستخراج رقم الفيديو من رابط يوتيوب
@@ -35,7 +36,7 @@ function getYoutubeID($url) {
     <meta name="author" content="">
     <meta name="keywords" content="">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>أثر وطن - <?php echo $city['name']; ?></title>
+    <title>أثر وطن - <?php echo e($city['name']); ?></title>
     <link rel="icon" type="image/png" href="images/logos.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -84,19 +85,19 @@ function getYoutubeID($url) {
             <!-- Section Title -->
             <section class="section-heading">
                 <div class="title-row">
-                    <h2 style="color: #b1151c;">مدينة <?php echo $city['name']; ?></h2>
+                    <h2 style="color: #b1151c;">مدينة <?php echo e($city['name']); ?></h2>
                 </div>
-                <p><?php echo $info ? $info['brief_history'] : 'لا توجد معلومات متاحة حالياً'; ?></p>
+                <p><?php echo $info ? e($info['brief_history']) : 'لا توجد معلومات متاحة حالياً'; ?></p>
             </section>
 
             <!-- فيديو المدينة -->
             <?php if (!empty($city['video_link'])): ?>
                 <div class="video-section">
                     <h2 class="video-title" style="margin-bottom: 40px; text-align: right;">
-                        <?php echo !empty($city['video_title']) ? $city['video_title'] : 'فيديو عن المدينة'; ?>
+                        <?php echo !empty($city['video_title']) ? e($city['video_title']) : 'فيديو عن المدينة'; ?>
                     </h2>
-                    <a href="<?php echo $city['video_link']; ?>" target="_blank" class="video-wrapper" style="display: block; position: relative; width: 100%;">
-                        <img src="https://img.youtube.com/vi/<?php echo getYoutubeID($city['video_link']); ?>/maxresdefault.jpg" alt="Video Thumbnail" class="video-thumb" style="width: 100%; border-radius: 10px;">
+                    <a href="<?php echo e(safe_url($city['video_link'])); ?>" target="_blank" rel="noopener" class="video-wrapper" style="display: block; position: relative; width: 100%;">
+                        <img src="https://img.youtube.com/vi/<?php echo e(getYoutubeID($city['video_link'])); ?>/maxresdefault.jpg" alt="Video Thumbnail" class="video-thumb" style="width: 100%; border-radius: 10px;">
                         <div class="play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;">
                             <i class="fas fa-play-circle" style="font-size: 60px; color: #fff; text-shadow: 0 4px 8px rgba(0,0,0,0.3);"></i>
                         </div>

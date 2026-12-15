@@ -1,9 +1,9 @@
 <?php
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 // جلب جميع المدن من قاعدة البيانات
 $sql = "SELECT * FROM cities";
-$result = $conn->query($sql);
+$result = db_query($conn, $sql);
 $cities = [];
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {

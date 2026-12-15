@@ -1,54 +1,63 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/bootstrap.php';
+start_session();
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header('Location: login.php');
     exit();
 }
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
+require_once __DIR__ . '/includes/upload.php';
 
-$message = '';
-$message_type = '';
+$heritage_types = ['قصة شعبية', 'وصفة أكل', 'صورة حجر/تطريز', 'موسيقى تراثية', 'حرف يدوية'];
+$heritage_type = $heritage_types[0];
+$city_name = '';
+$story_text = '';
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $heritage_type = $_POST['heritage_type'] ?? '';
-    $city_name = $_POST['city'] ?? '';
-    $story_text = $_POST['story_text'] ?? '';
-    
-    // رفع الصورة
-    $image_path = '';
-    if (isset($_FILES['fileInput']) && $_FILES['fileInput']['error'] == 0) {
-        $upload_dir = 'uploads/';
-        if (!file_exists($upload_dir)) {
-            mkdir($upload_dir, 0777, true);
-        }
-        $image_name = time() . '_' . $_FILES['fileInput']['name'];
-        $image_path = $upload_dir . $image_name;
-        move_uploaded_file($_FILES['fileInput']['tmp_name'], $image_path);
-    }
-    
-    // جلب city_id من اسم المدينة
-    $city_sql = "SELECT id FROM cities WHERE name = '$city_name'";
-    $city_result = $conn->query($city_sql);
-    $city_id = null;
-    if ($city_result->num_rows > 0) {
-        $city_row = $city_result->fetch_assoc();
-        $city_id = $city_row['id'];
-    }
-    
-    if ($city_id) {
-        $sql = "INSERT INTO user_contributions (user_id, city_id, content_type, content, image, status) 
-                VALUES (1, $city_id, '$heritage_type', '$story_text', '$image_path', 'pending')";
-        
-        if ($conn->query($sql) === TRUE) {
-            $message = "✅ تم إرسال مشاركتك بنجاح! شكراً لك على إثراء التراث الفلسطيني.";
-            $message_type = "success";
-        } else {
-            $message = "❌ حدث خطأ: " . $conn->error;
-            $message_type = "error";
-        }
+$message = $_SESSION['share_success'] ?? '';
+$message_type = 'success';
+unset($_SESSION['share_success']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $heritage_type = post_text('heritage_type');
+    $city_name = post_text('city');
+    $story_text = post_text('story_text');
+    $has_image = ($_FILES['fileInput']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+    $message_type = 'error';
+
+    if (!csrf_valid()) {
+        // يحدث أيضاً إذا كان حجم الملف أكبر مما يسمح به السيرفر
+        $message = '❌ انتهت صلاحية الصفحة أو أن الملف كبير جداً، يرجى المحاولة مرة أخرى';
+    } elseif (!in_array($heritage_type, $heritage_types, true)) {
+        $message = '❌ نوع التراث غير صحيح';
+    } elseif ($story_text === '' && !$has_image) {
+        $message = '❌ الرجاء كتابة نص أو رفع صورة';
+    } elseif (mb_strlen($story_text) > 10000) {
+        $message = '❌ النص طويل جداً، الحد الأقصى 10000 حرف';
     } else {
-        $message = "❌ المدينة غير موجودة في قاعدة البيانات";
-        $message_type = "error";
+        $city = db_query($conn, 'SELECT id FROM cities WHERE name = ?', 's', [$city_name])->fetch_assoc();
+        if (!$city) {
+            $message = '❌ المدينة غير موجودة في قاعدة البيانات';
+        } else {
+            try {
+                $image_path = save_uploaded_image($_FILES['fileInput'] ?? null);
+            } catch (RuntimeException $e) {
+                $image_path = null;
+                $message = '❌ ' . $e->getMessage();
+            }
+            if ($image_path !== null) {
+                db_query(
+                    $conn,
+                    "INSERT INTO user_contributions (user_id, city_id, content_type, content, image, status)
+                     VALUES (?, ?, ?, ?, ?, 'pending')",
+                    'iisss',
+                    [$_SESSION['user_id'], $city['id'], $heritage_type, $story_text, $image_path]
+                );
+                // إعادة التوجيه تمنع إرسال المشاركة مرتين عند تحديث الصفحة
+                $_SESSION['share_success'] = '✅ تم إرسال مشاركتك بنجاح! شكراً لك على إثراء التراث الفلسطيني.';
+                header('Location: sharing_history.php');
+                exit();
+            }
+        }
     }
 }
 ?>
@@ -77,11 +86,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <!-- رسالة النجاح أو الخطأ -->
         <?php if($message != ''): ?>
         <div style="background: <?php echo $message_type == 'success' ? '#d4edda' : '#f8d7da'; ?>; color: <?php echo $message_type == 'success' ? '#155724' : '#721c24'; ?>; padding: 15px; margin: 20px auto; border-radius: 10px; text-align: center; max-width: 800px;">
-            <?php echo $message; ?>
+            <?php echo e($message); ?>
         </div>
         <?php endif; ?>
         
         <form method="POST" action="sharing_history.php" enctype="multipart/form-data">
+            <?php echo csrf_field(); ?>
             <!-- Header -->
             <header>
                 <div class="logo">
@@ -113,11 +123,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 نوع التراث:       
             </label>
             <div class="radio-group">
-                <label><input type="radio" name="heritage_type" value="قصة شعبية" checked> قصة شعبية</label>
-                <label><input type="radio" name="heritage_type" value="وصفة أكل"> وصفة أكل</label>
-                <label><input type="radio" name="heritage_type" value="صورة حجر/تطريز"> صورة حجر/تطريز</label>
-                <label><input type="radio" name="heritage_type" value="موسيقى تراثية"> موسيقى تراثية</label>
-                <label><input type="radio" name="heritage_type" value="حرف يدوية"> حرف يدوية</label>
+                <?php foreach ($heritage_types as $type): ?>
+                <label><input type="radio" name="heritage_type" value="<?php echo e($type); ?>"<?php echo $type === $heritage_type ? ' checked' : ''; ?>> <?php echo e($type); ?></label>
+                <?php endforeach; ?>
             </div>
             
             <div class="form-cities">
@@ -126,20 +134,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     المدينة:                
                 </label>
                 <select name="city">
-                    <?php
-                    $cities_sql = "SELECT name FROM cities ORDER BY name";
-                    $cities_result = $conn->query($cities_sql);
-                    if ($cities_result->num_rows > 0) {
-                        while($city_row = $cities_result->fetch_assoc()) {
-                            echo '<option value="' . $city_row['name'] . '">' . $city_row['name'] . '</option>';
-                        }
-                    } else {
-                        $static_cities = ['القدس', 'غزة', 'يافا', 'حيفا', 'قلقيلية', 'الخليل', 'بيت لحم', 'جنين', 'طول كرم', 'أريحا', 'رام الله', 'سلفيت', 'طوباس', 'بيت جالا', 'بيت ساحور'];
-                        foreach($static_cities as $static_city) {
-                            echo '<option value="' . $static_city . '">' . $static_city . '</option>';
-                        }
-                    }
-                    ?>
+                    <?php foreach (db_query($conn, 'SELECT name FROM cities ORDER BY name') as $city_row): ?>
+                    <option value="<?php echo e($city_row['name']); ?>"<?php echo $city_row['name'] === $city_name ? ' selected' : ''; ?>><?php echo e($city_row['name']); ?></option>
+                    <?php endforeach; ?>
                 </select>
             </div>
             
@@ -148,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <img src="images/pen.png" alt="شارك النص">
                     شارك النص أو الحكاية:            
                 </label>
-                <textarea name="story_text" placeholder="اكتب هنا...." rows="6"></textarea>
+                <textarea name="story_text" placeholder="اكتب هنا...." rows="6" maxlength="10000"><?php echo e($story_text); ?></textarea>
             </div>
             
             <div class="img">
@@ -160,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <div class="icon"><img src="images/link.png" alt="اختر ملف"></div>
                     <span>اختر ملف</span>
                 </label>
-                <input type="file" name="fileInput" id="fileInput">
+                <input type="file" name="fileInput" id="fileInput" accept="image/jpeg,image/png,image/webp">
             </div>
             
             <button type="submit" class="btn" name="submit">أرسل مشاركتي</button>

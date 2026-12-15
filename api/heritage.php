@@ -1,18 +1,19 @@
 <?php
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 $city_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-$city_sql = "SELECT * FROM cities WHERE id = $city_id";
-$city_result = $conn->query($city_sql);
+$city_sql = "SELECT * FROM cities WHERE id = ?";
+$city_result = db_query($conn, $city_sql, 'i', [$city_id]);
 $city = $city_result->fetch_assoc();
 
 if (!$city) {
-    die("المدينة غير موجودة");
+    http_response_code(404);
+    exit("المدينة غير موجودة");
 }
 
-$heritage_sql = "SELECT * FROM city_heritage WHERE city_id = $city_id";
-$heritage_result = $conn->query($heritage_sql);
+$heritage_sql = "SELECT * FROM city_heritage WHERE city_id = ?";
+$heritage_result = db_query($conn, $heritage_sql, 'i', [$city_id]);
 ?>
 
 <!DOCTYPE html>
@@ -20,7 +21,7 @@ $heritage_result = $conn->query($heritage_sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تراث <?php echo $city['name']; ?> - أثر وطن</title>
+    <title>تراث <?php echo e($city['name']); ?> - أثر وطن</title>
     <link rel="icon" type="image/png" href="images/logos.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -78,9 +79,9 @@ $heritage_result = $conn->query($heritage_sql);
             <?php foreach ($groups as $group): ?>
                 <section class="hertage-gellery">
                     <div class="gellery-container">
-                        <h2 class="main-title"><?php echo $group['page_title']; ?></h2>
+                        <h2 class="main-title"><?php echo e($group['page_title']); ?></h2>
                         <?php if (!empty($group['page_description'])): ?>
-                            <p class="sub-title"><?php echo $group['page_description']; ?></p>
+                            <p class="sub-title"><?php echo e($group['page_description']); ?></p>
                         <?php endif; ?>
                     </div>
                 </section>
@@ -89,12 +90,12 @@ $heritage_result = $conn->query($heritage_sql);
                     <?php foreach ($group['items'] as $item): ?>
                         <div class="hertage-card">
                             <?php if (!empty($item['image'])): ?>
-                                <img src="images/<?php echo $item['image']; ?>" alt="<?php echo $item['heritage_title']; ?>">
+                                <img src="images/<?php echo e($item['image']); ?>" alt="<?php echo e($item['heritage_title']); ?>">
                             <?php else: ?>
                                 <img src="images/default-heritage.jpg" alt="تراث فلسطيني">
                             <?php endif; ?>
-                            <h3><?php echo $item['heritage_title']; ?></h3>
-                            <p><?php echo $item['heritage_description']; ?></p>
+                            <h3><?php echo e($item['heritage_title']); ?></h3>
+                            <p><?php echo e($item['heritage_description']); ?></p>
                         </div>
                     <?php endforeach; ?>
                 </div>

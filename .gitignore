@@ -1,0 +1,16 @@
+# بيانات الاتصال الحقيقية
+api/includes/config.php
+api/includes/config.local.php
+.env
+
+# صور المستخدمين
+api/uploads/*
+!api/uploads/.htaccess
+
+# نسخ قاعدة البيانات
+*.sql
+!database/*.sql
+
+# ملفات شخصية
+plan/
+.claude/

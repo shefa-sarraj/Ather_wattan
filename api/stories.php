@@ -1,21 +1,22 @@
 <?php
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 // الحصول على id المدينة من الرابط
 $city_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 // جلب بيانات المدينة
-$city_sql = "SELECT * FROM cities WHERE id = $city_id";
-$city_result = $conn->query($city_sql);
+$city_sql = "SELECT * FROM cities WHERE id = ?";
+$city_result = db_query($conn, $city_sql, 'i', [$city_id]);
 $city = $city_result->fetch_assoc();
 
 if (!$city) {
-    die("المدينة غير موجودة");
+    http_response_code(404);
+    exit("المدينة غير موجودة");
 }
 
 // جلب القصص الخاصة بالمدينة من جدول city_stories
-$stories_sql = "SELECT * FROM city_stories WHERE city_id = $city_id";
-$stories_result = $conn->query($stories_sql);
+$stories_sql = "SELECT * FROM city_stories WHERE city_id = ?";
+$stories_result = db_query($conn, $stories_sql, 'i', [$city_id]);
 ?>
 
 <!DOCTYPE html>
@@ -27,7 +28,7 @@ $stories_result = $conn->query($stories_sql);
     <meta name="author" content="">
     <meta name="keywords" content="">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>قصص <?php echo $city['name']; ?> - أثر وطن</title>
+    <title>قصص <?php echo e($city['name']); ?> - أثر وطن</title>
     <link rel="icon" type="image/png" href="images/logos.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -76,19 +77,19 @@ $stories_result = $conn->query($stories_sql);
                     <div class="cards-grid">
                         <div class="card">
                             <?php if (!empty($story['image'])): ?>
-                                <img src="images/<?php echo $story['image']; ?>" alt="<?php echo $story['story_title']; ?>">
+                                <img src="images/<?php echo e($story['image']); ?>" alt="<?php echo e($story['story_title']); ?>">
                             <?php else: ?>
                                 <img src="images/default-story.jpg" alt="قصة شعبية">
                             <?php endif; ?>
                             <div class="story-container">
-                                <h2><?php echo $story['story_title']; ?></h2>
+                                <h2><?php echo e($story['story_title']); ?></h2>
                                 <p class="story-text">
                                     <?php 
                                     // عرض أول 100 حرف كملخص
                                     $short_text = mb_substr($story['story_text'], 0, 100);
-                                    echo $short_text . '...';
+                                    echo e($short_text . '...');
                                     ?>
-                                    <span class="more-text" style="display:none;"><?php echo $story['story_text']; ?></span>
+                                    <span class="more-text" style="display:none;"><?php echo e($story['story_text']); ?></span>
                                 </p>
                             </div>
                                 <button class="btn-card" onclick="toggleStory(this)">

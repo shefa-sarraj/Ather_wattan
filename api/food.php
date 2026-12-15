@@ -1,20 +1,21 @@
 <?php
-include 'connection.php';
+require_once __DIR__ . '/connection.php';
 
 $city_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 // جلب بيانات المدينة (الاسم فقط)
-$city_sql = "SELECT * FROM cities WHERE id = $city_id";
-$city_result = $conn->query($city_sql);
+$city_sql = "SELECT * FROM cities WHERE id = ?";
+$city_result = db_query($conn, $city_sql, 'i', [$city_id]);
 $city = $city_result->fetch_assoc();
 
 if (!$city) {
-    die("المدينة غير موجودة");
+    http_response_code(404);
+    exit("المدينة غير موجودة");
 }
 
 // جلب الأكلات مع page_title و page_description من city_food
-$food_sql = "SELECT * FROM city_food WHERE city_id = $city_id";
-$food_result = $conn->query($food_sql);
+$food_sql = "SELECT * FROM city_food WHERE city_id = ?";
+$food_result = db_query($conn, $food_sql, 'i', [$city_id]);
 
 // جلب page_title و page_description من أول سجل (لأنها نفسها لكل أكلات المدينة)
 $first_food = $food_result->fetch_assoc();
@@ -30,7 +31,7 @@ $food_result->data_seek(0);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أكلات <?php echo $city['name']; ?> - أثر وطن</title>
+    <title>أكلات <?php echo e($city['name']); ?> - أثر وطن</title>
     <link rel="icon" type="image/png" href="images/logos.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -71,9 +72,9 @@ $food_result->data_seek(0);
 
         <section class="hertage-gellery">
             <div class="gellery-container">
-                <h2 class="main-title"><?php echo $page_title; ?></h2>
+                <h2 class="main-title"><?php echo e($page_title); ?></h2>
                 <?php if (!empty($page_description)): ?>
-                    <p class="sub-title"><?php echo $page_description; ?></p>
+                    <p class="sub-title"><?php echo e($page_description); ?></p>
                 <?php endif; ?>
             </div>
         </section>
@@ -83,12 +84,12 @@ $food_result->data_seek(0);
         <?php while($food = $food_result->fetch_assoc()): ?>
             <div class="hertage-card">
                 <?php if (!empty($food['image'])): ?>
-                    <img src="images/<?php echo $food['image']; ?>" alt="<?php echo $food['dish_name']; ?>">
+                    <img src="images/<?php echo e($food['image']); ?>" alt="<?php echo e($food['dish_name']); ?>">
                 <?php else: ?>
                     <img src="images/default-food.jpg" alt="طعام تراثي">
                 <?php endif; ?>
-                <h3><?php echo $food['dish_name']; ?></h3>
-                <p><?php echo $food['dish_description']; ?></p>
+                <h3><?php echo e($food['dish_name']); ?></h3>
+                <p><?php echo e($food['dish_description']); ?></p>
             </div>
         <?php endwhile; ?>
     <?php else: ?>
