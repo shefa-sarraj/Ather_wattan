@@ -162,3 +162,4 @@ UPDATE cities SET name = 'أريحا' WHERE name = 'اريحا';
 UPDATE cities SET name = 'غزة هاشم' WHERE name = 'غزه هاشم';
 UPDATE cities SET region = 'مدينة الرعاة' WHERE id = 13 AND region = 'مدينة الرعاه';
 UPDATE cities SET region = 'مدينة الصمود، تاريخ يرويه الحجر' WHERE id = 1 AND region LIKE 'مدينة الصمود..%';
+UPDATE city_info SET brief_history = CONCAT('ي', TRIM(brief_history)) WHERE city_id = 2 AND TRIM(brief_history) LIKE 'افا %';

@@ -8,7 +8,7 @@ city_header($city, 'about.php', trim($city['name']), $history);
 ?>
 <div class="wrap article-layout">
     <article class="prose">
-        <?php echo $history !== '' ? rich_text($history) : '<p>لم نكتب عن هذه المدينة بعد. إن كنت من أهلها، <a href="sharing_history.php">شاركنا حكايتها</a>.</p>'; ?>
+        <?php echo $history !== '' ? rich_text(split_paragraphs($history)) : '<p>لم نكتب عن هذه المدينة بعد. إن كنت من أهلها، <a href="sharing_history.php">شاركنا حكايتها</a>.</p>'; ?>
     </article>
     <aside>
         <?php echo video_link($city['video_link'], trim($city['video_title'] ?? '') ?: 'فيديو عن المدينة'); ?>

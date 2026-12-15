@@ -73,6 +73,19 @@ function rich_text(string $value): string
     return $html . ($in_list ? '</ul>' : '');
 }
 
+/** تقسيم النصوص الطويلة المكتوبة كتلة واحدة إلى فقرات عند نهايات الجمل. */
+function split_paragraphs(string $value, int $length = 420): string
+{
+    $paragraphs = [''];
+    foreach (preg_split('/(?<=[.؟!])\s+/u', trim($value)) as $sentence) {
+        if (mb_strlen(end($paragraphs)) >= $length) {
+            $paragraphs[] = '';
+        }
+        $paragraphs[array_key_last($paragraphs)] .= $sentence . ' ';
+    }
+    return implode("\n", $paragraphs);
+}
+
 function youtube_id($url): string
 {
     return preg_match('~(?:youtu\.be/|[?&]v=|embed/)([\w-]{11})~', (string) $url, $match) ? $match[1] : '';
