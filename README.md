@@ -1,35 +1,48 @@
 # Ather Wattan · أثر وطن
 
-**A website about Palestinian heritage.** Visitors explore Palestinian cities and landmarks, their history, traditional food and stories, and signed-in users can share their own.
+**A website about Palestinian heritage.** Visitors explore 16 cities and 9 landmarks, with their history, food, crafts and folk stories. Signed-in users can share their own heritage, which appears after review.
 
-![PHP](https://img.shields.io/badge/PHP-1B2A4A?style=flat-square&logo=php&logoColor=777BB4)
-![MySQL](https://img.shields.io/badge/MySQL-1B2A4A?style=flat-square&logo=mysql&logoColor=4479A1)
-![HTML5](https://img.shields.io/badge/HTML5-1B2A4A?style=flat-square&logo=html5&logoColor=E34F26)
-![CSS3](https://img.shields.io/badge/CSS3-1B2A4A?style=flat-square&logo=css&logoColor=1572B6)
-![JavaScript](https://img.shields.io/badge/JavaScript-1B2A4A?style=flat-square&logo=javascript&logoColor=F7DF1E)
+Built with plain PHP, MySQL, CSS and JavaScript, with no framework. The interface is in Arabic (RTL).
 
 ## Features
 
-- City pages for places such as Gaza, Nablus, Yafa, Akka, the Ibrahimi Mosque and the Church of the Holy Sepulchre
-- Sections for history, heritage, traditional food and stories
-- Register, sign in and sign out
-- Share heritage stories and history with the community
-- Arabic interface with a custom Arabic display font
+- City pages: history, food, heritage and folk stories
+- Landmarks with galleries, and search by name, city or type
+- Accounts, heritage sharing with photos, and a status list for each member
+- Review page where an admin publishes or rejects contributions
+- Responsive WebP images, loaded only when needed
 
 ## Getting started
 
-1. Run the project on a PHP server with MySQL (for example XAMPP).
-2. Set your database details in `api/connection.php`.
-3. Open `api/index.php` in the browser.
+1. Put the project in your PHP server folder (for example `xampp/htdocs`). It needs PHP 8 and MySQL or MariaDB.
+2. Create a database named `palestine_heritage`, then import `database/schema.sql` and `database/seed.sql`.
+3. Copy `includes/config.example.php` to `includes/config.local.php` and set your database details.
+4. Open `http://localhost/<project folder>/`.
+
+To make a registered user an admin:
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
+```
+
+**Updating an older copy:** run `database/001_login_attempts.sql`, then `database/002_landmarks_and_admin.sql`, instead of step 2.
+
+**After adding images:** run `php tools/optimize-images.php` to create their WebP versions.
 
 ## Project structure
 
 ```
-api/    PHP pages and database connection
-css/    page styles
-js/     city and page scripts
-media/  images
+*.php       pages
+includes/   shared layout, database, login and upload code
+assets/     stylesheet, script and optimized images
+database/   schema, content and updates
+tools/      image optimizer
+images/ media/   original images
 ```
+
+## Security
+
+Passwords are hashed, queries are prepared, forms carry CSRF tokens, and uploads are checked by content. Database credentials live in ignored config files.
 
 ---
 
