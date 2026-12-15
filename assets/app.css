@@ -276,7 +276,8 @@ input[type=radio] { accent-color: var(--thread); width: 20px; height: 20px; marg
 
 .review { border-top: 2px dashed var(--line); padding-block: 32px; display: grid; grid-template-columns: 1fr 300px; gap: 40px; }
 .review img { max-height: 280px; width: auto; margin-top: 14px; }
-.review form { display: grid; gap: 10px; align-content: start; }
+.review form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
+.review:first-child { border-top: 0; padding-top: 0; }
 
 /* ---------- الفوتر ---------- */
 .site-footer { margin-top: var(--edge); }
