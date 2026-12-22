@@ -1,5 +1,5 @@
 <?php
-// الجزء المشترك بين صفحات المدينة الأربع: الغلاف والتبويبات والتنقل بين المدن.
+// المشترك بين صفحة المدينة والروابط القديمة لأقسامها.
 require_once dirname(__DIR__) . '/connection.php';
 require_once __DIR__ . '/layout.php';
 require_once __DIR__ . '/map.php';
@@ -13,43 +13,23 @@ function load_city(mysqli $conn): array
     return $city;
 }
 
-function city_header(array $city, string $page, string $title, string $description = ''): void
+/** أكلات المدينة وتراثها وقصصها كانت صفحات منفصلة، وصارت أقساماً في كتابها. */
+function open_city_section(string $section): never
 {
-    $tabs = ['about.php' => 'عن المدينة', 'food.php' => 'أكلاتها', 'heritage.php' => 'تراثها', 'stories.php' => 'قصصها'];
-    page_header($title, 'city.php', $description);
-    ?>
-<section class="city-top">
-    <div class="wrap">
-        <div class="city-title">
-            <?php echo emblem((int) $city['id']); ?>
-            <div>
-                <h1><?php echo text($city['name']); ?></h1>
-                <p class="lead"><?php echo text($city['region']); ?></p>
-            </div>
-        </div>
-        <?php echo str_replace('<img ', '<img class="city-photo" ', image('images/' . $city['cover_image'], 'مدينة ' . trim($city['name']), '(max-width: 620px) 92vw, 520px', true)); ?>
-    </div>
-    <nav class="wrap tabs" aria-label="أقسام المدينة">
-        <?php foreach ($tabs as $href => $label): ?>
-        <a href="<?php echo $href; ?>?id=<?php echo (int) $city['id']; ?>"<?php echo $href === $page ? ' aria-current="page"' : ''; ?>><?php echo $label; ?></a>
-        <?php endforeach; ?>
-    </nav>
-</section>
-<div class="city-body">
-    <?php
+    header('Location: about.php?id=' . (int) ($_GET['id'] ?? 0) . '&s=' . $section, true, 301);
+    exit;
 }
 
-function city_footer(mysqli $conn, array $city, string $page): void
+/** أكلات أو قطع تراث داخل الكتاب. الصورة المشتركة بين أكثر من عنصر تظهر مع أولها فقط. */
+function book_entries(array $rows, string $title, string $text): string
 {
-    $next = db_query($conn, 'SELECT id, name FROM cities WHERE id = ?', 'i', [next_on_route((int) $city['id'])])->fetch_assoc();
-    ?>
-</div>
-<?php if ($next): ?>
-<a class="wrap next-city" href="<?php echo $page; ?>?id=<?php echo (int) $next['id']; ?>">
-    <span><small>المحطة التالية على الطريق</small><b><?php echo text($next['name']); ?></b></span>
-    <?php echo arrow(); ?>
-</a>
-<?php endif; ?>
-    <?php
-    page_footer();
+    $html = '';
+    $shown = [];
+    foreach ($rows as $row) {
+        $photo = $row['image'] && !isset($shown[$row['image']]) ? image('images/' . $row['image'], '', '260px') : '';
+        $shown[$row['image']] = true;
+        $html .= '<div class="entry' . ($photo ? '' : ' plain') . '">' . ($photo ? '<span class="print">' . $photo . '</span>' : '')
+            . '<div><h3>' . text($row[$title]) . '</h3><p>' . text($row[$text]) . '</p></div></div>';
+    }
+    return $html;
 }

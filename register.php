@@ -47,21 +47,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-page_header('إنشاء حساب', 'login.php');
+page_header('إنشاء حساب', 'login.php', '', 'account');
 ?>
-<section class="account">
-    <?php echo olive('account-olive') . olive('account-olive end'); ?>
-    <div class="account-form">
-    <div class="rule"><?php echo emblem(4); ?></div>
+<div class="acc">
+    <section class="paper">
     <h1>إنشاء حساب</h1>
     <?php if ($registered): ?>
     <p class="notice" role="status">تم إنشاء الحساب. يمكنك الآن <a href="login.php">تسجيل الدخول</a> ومشاركة تراثك.</p>
     <?php else: ?>
-    <p>لديك حساب؟ <a href="login.php">سجّل الدخول</a></p>
+    <p class="swap">لديك حساب؟ <a href="login.php">سجّل الدخول</a></p>
     <?php if ($error_message !== ''): ?>
     <p class="notice error" role="alert"><?php echo e($error_message); ?></p>
     <?php endif; ?>
-    <form class="form" action="register.php" method="POST">
+    <form action="register.php" method="POST">
         <?php echo csrf_field(); ?>
         <div><label for="username">الاسم الذي يظهر مع مشاركاتك</label>
             <input id="username" type="text" name="username" maxlength="100" value="<?php echo e($username); ?>" autocomplete="username" spellcheck="false" required></div>
@@ -75,6 +73,7 @@ page_header('إنشاء حساب', 'login.php');
         <button class="button" type="submit">إنشاء حساب</button>
     </form>
     <?php endif; ?>
-    </div>
-</section>
+    </section>
+    <div class="fr"><img src="assets/home/tatreez.webp" alt="" width="520" height="650"></div>
+</div>
 <?php page_footer();

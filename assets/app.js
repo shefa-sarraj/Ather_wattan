@@ -8,6 +8,34 @@ menuButton.addEventListener('click', () => {
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.textContent = open ? 'إغلاق' : 'القائمة';
 });
+// رابط لمكان بنفس الصفحة: سكّر القائمة
+nav.addEventListener('click', event => {
+    if (event.target.closest('[href^="#"]') && nav.classList.contains('open')) menuButton.click();
+});
+
+// شرّابة الهيدر: تتعلّق تحت الصفحة الحالية، وتلحق الرابط الذي يمر عليه الزائر، وتنسحب وقت النزول
+const header = document.querySelector('.site-header');
+const tassel = header.querySelector('.tassel');
+const navLinks = [...nav.querySelectorAll('a, button')];
+const hangUnder = item => {
+    // على الجوال القائمة مخفية، فتتعلّق تحت زرها حتى لا تغطي العنوان
+    const box = (menuButton.offsetWidth ? menuButton : item).getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    header.style.setProperty('--at', `${x}px`);
+    tassel.classList.toggle('again');
+};
+const hangHome = () => hangUnder(nav.querySelector('[aria-current]') ?? header.querySelector('.brand'));
+hangHome();
+addEventListener('resize', hangHome);
+document.fonts.ready.then(hangHome);
+navLinks.forEach(link => ['mouseenter', 'focus'].forEach(type => link.addEventListener(type, () => {
+    header.classList.add('moving');
+    hangUnder(link);
+})));
+nav.addEventListener('mouseleave', hangHome);
+const retract = () => header.classList.toggle('away', scrollY > 50);
+retract();
+addEventListener('scroll', retract, { passive: true });
 
 // توحيد أشكال الحروف حتى يجد البحث "اريحا" و"أريحا"
 const normalize = text => text.trim()
@@ -48,7 +76,7 @@ const photos = document.querySelectorAll('[data-lightbox]');
 if (photos.length) {
     const dialog = document.createElement('dialog');
     dialog.className = 'lightbox';
-    dialog.innerHTML = '<img alt=""><div><span></span><button type="button">إغلاق</button></div>';
+    dialog.innerHTML = '<img alt=""><div><span></span><button class="button small" type="button">إغلاق</button></div>';
     document.body.append(dialog);
     const picture = dialog.querySelector('img');
     dialog.addEventListener('click', event => {
@@ -94,5 +122,5 @@ document.querySelectorAll('.form').forEach(form => form.addEventListener('submit
 addEventListener('pageshow', () => document.querySelectorAll('[aria-busy]').forEach(button => button.removeAttribute('aria-busy')));
 
 // التواريخ بأسماء الشهور المحلية
-const dates = new Intl.DateTimeFormat('ar-PS', { dateStyle: 'long', timeZone: 'UTC' });
+const dates = new Intl.DateTimeFormat('ar-PS-u-nu-latn', { dateStyle: 'long', timeZone: 'UTC' });
 document.querySelectorAll('time').forEach(time => { time.textContent = dates.format(new Date(time.dateTime)); });

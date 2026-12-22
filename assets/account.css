@@ -1,0 +1,23 @@
+/* الدخول والتسجيل: الفورم على ورقة رسالة بختم شمع، وجنبها صورة ببرواز خشب */
+body { --beige:#F5EDE0;--ink:#0E240C;--wine:#5E1826;--olive:#34502F;--brown:#8C6A44;background:var(--beige);font-family:Tajawal,sans-serif; }
+.acc { display:grid;grid-template-columns:minmax(0,560px) minmax(0,520px);justify-content:center;align-items:center;gap:clamp(30px,5vw,80px);padding:clamp(96px,14svh,124px) 16px 0; }
+.paper { position:relative;padding:clamp(40px,5vw,64px) clamp(28px,4.5vw,60px) clamp(44px,5vw,64px);background:url(home/page-left.webp) 0 0/114% 100%;filter:drop-shadow(0 10px 12px rgb(60 36 20/.3)); }
+.paper::after { content:'';position:absolute;top:20px;left:22px;width:clamp(62px,6vw,86px);aspect-ratio:1;background:url(share/wax.webp) 0 0/contain no-repeat;pointer-events:none; }
+.paper, .paper form { display:grid;gap:18px; }
+.paper h1 { font:900 clamp(2.3rem,3.6vw,3.6rem)/1.1 Tajawal,sans-serif;color:var(--ink); }
+.paper .swap { font-size:1.1rem; }
+.paper .swap a { color:var(--wine);font-weight:800; }
+.paper .notice { margin:0; }
+.paper label { display:block;margin-bottom:4px;font-size:1.15rem;font-weight:800;color:var(--wine); }
+.paper input { width:100%;padding:8px 4px;border:0;border-bottom:2px solid var(--brown);border-radius:0;background:transparent;color:var(--ink);font:500 1.2rem/1.6 Tajawal,sans-serif;text-align:right; }
+.paper input:focus { outline:0;border-color:var(--olive);box-shadow:0 2px 0 var(--olive); }
+.paper .hint { margin-top:4px;font-size:.98rem;color:#5B3A22; }
+.paper .button { justify-self:start;min-width:180px;margin-top:6px; }
+.acc .fr { border:22px solid #4B2E1C;border-image:url(home/frame.webp) 90 stretch;filter:drop-shadow(0 8px 9px rgb(60 36 20/.32));transform:rotate(1.5deg); }
+.acc .fr img { display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover; }
+.site-footer { margin-top:clamp(50px,9svh,96px); }
+@media (max-width:860px) {
+    .acc { grid-template-columns:minmax(0,1fr); }
+    .acc .fr { display:none; }
+    .paper { padding-top:92px;background-size:150% 100%; }
+}

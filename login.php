@@ -48,18 +48,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-page_header('دخول', 'login.php');
+page_header('دخول', 'login.php', '', 'account');
 ?>
-<section class="account">
-    <?php echo olive('account-olive') . olive('account-olive end'); ?>
-    <div class="account-form">
-    <div class="rule"><?php echo emblem(4); ?></div>
+<div class="acc">
+    <section class="paper">
     <h1>تسجيل الدخول</h1>
-    <p>ليس لديك حساب؟ <a href="register.php">أنشئ حساباً</a></p>
+    <p class="swap">ليس لديك حساب؟ <a href="register.php">أنشئ حساباً</a></p>
     <?php if ($error_message !== ''): ?>
     <p class="notice error" role="alert"><?php echo e($error_message); ?></p>
     <?php endif; ?>
-    <form class="form" action="login.php" method="POST">
+    <form action="login.php" method="POST">
         <?php echo csrf_field(); ?>
         <div><label for="email">البريد الإلكتروني</label>
             <input id="email" type="email" name="Email" value="<?php echo e($email); ?>" autocomplete="email" spellcheck="false" dir="ltr" required></div>
@@ -67,6 +65,7 @@ page_header('دخول', 'login.php');
             <input id="password" type="password" name="Password" autocomplete="current-password" dir="ltr" required></div>
         <button class="button" type="submit">دخول</button>
     </form>
-    </div>
-</section>
+    </section>
+    <div class="fr"><img src="assets/home/dress.webp" alt="" width="520" height="650"></div>
+</div>
 <?php page_footer();

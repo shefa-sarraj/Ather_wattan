@@ -73,56 +73,53 @@ $mine = db_query(
 )->fetch_all(MYSQLI_ASSOC);
 $statuses = ['pending' => 'قيد المراجعة', 'approved' => 'منشورة', 'rejected' => 'لم تُقبل'];
 
-page_header('شارك تراثك', 'sharing_history.php');
+page_header('شارك تراثك', 'sharing_history.php', 'شارك حكاية أو وصفة أو صورة من تراث مدينتك.', 'share');
 ?>
-<section class="page-top">
-    <div class="wrap">
-        <?php echo olive('page-olive'); ?>
-        <h1>شارك تراثك</h1>
-        <p class="lead">اكتب حكاية أو وصفة، أو ارفع صورة. نراجع كل مشاركة قبل نشرها.</p>
-    </div>
-</section>
-<section class="wrap page-body">
-    <?php if ($message !== ''): ?>
-    <p class="notice<?php echo $message_type === 'error' ? ' error' : ''; ?>" role="<?php echo $message_type === 'error' ? 'alert' : 'status'; ?>"><?php echo e($message); ?></p>
-    <?php endif; ?>
-    <div class="share-layout">
-    <form class="form" id="share-form" method="POST" action="sharing_history.php" enctype="multipart/form-data">
+<header class="share-top">
+    <h1>شارك تراثك</h1>
+    <p>حكاية أو وصفة أو صورة من بيتكم. منقرأها قبل ما تنشر.</p>
+</header>
+<?php if ($message !== ''): ?>
+<p class="notice<?php echo $message_type === 'error' ? ' error' : ''; ?>" role="<?php echo $message_type === 'error' ? 'alert' : 'status'; ?>"><?php echo e($message); ?></p>
+<?php endif; ?>
+<section class="letter">
+    <form id="share-form" method="POST" action="sharing_history.php" enctype="multipart/form-data">
         <?php echo csrf_field(); ?>
-        <fieldset>
-            <legend>نوع التراث</legend>
-            <div class="choices">
+        <fieldset class="kinds">
+            <legend>شو بدك تشارك؟</legend>
+            <div>
                 <?php foreach ($heritage_types as $type): ?>
-                <label><input type="radio" name="heritage_type" value="<?php echo e($type); ?>"<?php echo $type === $heritage_type ? ' checked' : ''; ?>> <?php echo e($type); ?></label>
+                <label><input type="radio" name="heritage_type" value="<?php echo e($type); ?>"<?php echo $type === $heritage_type ? ' checked' : ''; ?>><span><?php echo e($type); ?></span></label>
                 <?php endforeach; ?>
             </div>
         </fieldset>
-        <div><label for="city">المدينة</label>
+        <div><label for="city">من أي مدينة؟</label>
             <select id="city" name="city">
                 <?php foreach (db_query($conn, 'SELECT name FROM cities ORDER BY name') as $city_row): ?>
-                <option value="<?php echo e($city_row['name']); ?>"<?php echo $city_row['name'] === $city_name ? ' selected' : ''; ?>><?php echo e($city_row['name']); ?></option>
+                <option value="<?php echo e($city_row['name']); ?>"<?php echo $city_row['name'] === $city_name ? ' selected' : ''; ?>><?php echo text($city_row['name']); ?></option>
                 <?php endforeach; ?>
             </select></div>
-        <div><label for="story">النص أو الحكاية</label>
-            <textarea id="story" name="story_text" rows="9" autocomplete="off" maxlength="10000"><?php echo e($story_text); ?></textarea></div>
-        <div><label for="fileInput">صورة (اختيارية إذا كتبت نصاً)</label>
+        <div><label for="story">احكيلنا</label>
+            <textarea id="story" name="story_text" rows="7" autocomplete="off" maxlength="10000"><?php echo e($story_text); ?></textarea></div>
+        <div class="attach">
             <input type="file" name="fileInput" id="fileInput" accept="image/jpeg,image/png,image/webp" aria-describedby="file-note">
+            <label class="button quiet" for="fileInput">أرفق صورة</label>
             <p class="hint" id="file-note">JPG أو PNG أو WebP، حتى 5 ميغابايت.</p>
-            <img class="preview" alt="معاينة الصورة المختارة" hidden></div>
-        <button class="button" type="submit">أرسل المشاركة</button>
+            <img class="preview" alt="معاينة الصورة المختارة" hidden>
+        </div>
+        <button class="button send" type="submit">أرسل المشاركة</button>
     </form>
-    <?php if ($mine): ?>
-    <div class="mine">
-        <h2>مشاركاتي</h2>
-        <ul class="link-list">
-            <?php foreach ($mine as $row): ?>
-            <li><strong><?php echo e($row['content_type']); ?> من <?php echo text($row['city_name']); ?></strong>
-                <span><?php echo date_tag($row['created_at']); ?>،
-                    <b class="status-<?php echo e($row['status']); ?>"><?php echo $statuses[$row['status']]; ?></b><?php echo $row['review_note'] ? ': ' . e($row['review_note']) : ''; ?></span></li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
-    <?php endif; ?>
-    </div>
 </section>
+<?php if ($mine): ?>
+<section class="mine">
+    <h2>مشاركاتي</h2>
+    <ul>
+        <?php foreach ($mine as $row): ?>
+        <li><strong><?php echo e($row['content_type']); ?> من <?php echo text($row['city_name']); ?></strong>
+            <span><?php echo date_tag($row['created_at']); ?>،
+                <b class="status-<?php echo e($row['status']); ?>"><?php echo $statuses[$row['status']]; ?></b><?php echo $row['review_note'] ? ': ' . e($row['review_note']) : ''; ?></span></li>
+        <?php endforeach; ?>
+    </ul>
+</section>
+<?php endif; ?>
 <?php page_footer();

@@ -1,0 +1,258 @@
+/* الصفحة الرئيسية: معرض. كل سيكشين قد شاشة اللابتوب، وكل واحد غرض تراثي:
+   وشاحات، أبواب، كتاب، وبراويز. الصور بمجلد assets/home. */
+.home, .home h1, .home h2, .home h3 { font-family: Tajawal, sans-serif; }
+.home h1, .home h2, .home h3 { text-wrap: wrap; }
+.home [id] { scroll-margin-top: 0; }
+.hero .lead { color: inherit; }
+.cloths .intro { max-width: none; margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.site-footer { margin-top: clamp(44px, 8svh, 88px); scroll-snap-align: end; }
+:root { --beige:#F5EDE0;--wine:#6B1E2E;--pad:clamp(20px,5.5vw,96px);--ease:cubic-bezier(.2,.75,.2,1); }
+*, *::before, *::after { box-sizing:border-box; }
+body { margin:0;background:var(--wine);color:var(--beige);font:400 1.125rem/1.85 Tajawal,sans-serif; }
+img { display:block; }
+h1, p { margin:0; }
+a { color:inherit;touch-action:manipulation; }
+button { font:inherit;color:inherit;cursor:pointer; }
+:focus-visible { outline:3px solid var(--beige);outline-offset:4px;border-radius:6px; }
+.hero { position:relative;isolation:isolate;overflow:hidden;min-height:max(660px,100vh);min-height:max(660px,100svh);display:flex;flex-direction:column; }
+/* الصورة خلفية السيكشن، والتدرّج يذوّبها بالبرجندي من جهة النص */
+.photo { position:absolute;z-index:-2;inset-block:0;left:0;width:74%;overflow:hidden; }
+.photo img { width:100%;height:100%;object-fit:cover;object-position:50% 20%; }
+.shade { position:absolute;z-index:-1;inset:0;background:
+ linear-gradient(to bottom,rgb(40 10 17/.6),rgb(40 10 17/.22) 60px,transparent 150px),
+ linear-gradient(to top,rgb(64 16 27/.75),transparent 34%),
+ linear-gradient(to right,transparent 8%,rgb(107 30 46/.1) 24%,rgb(107 30 46/.42) 40%,rgb(107 30 46/.88) 56%,#6B1E2E 72%); }
+.words { flex:1;display:flex;flex-direction:column;justify-content:center;width:min(46%,680px);margin-inline-start:var(--pad);padding-block:20px 70px; }
+h1 { font-size:clamp(3.4rem,7.2vw,7.4rem);font-weight:900;line-height:1.12; }
+h1 span { display:block;overflow:hidden;padding-block:.05em .18em;margin-bottom:-.16em; }
+h1 i { display:block;font-style:normal; }
+.sub { margin-top:16px;font-size:clamp(1.6rem,2.6vw,2.5rem);font-weight:700;line-height:1.4;color:#F0CFC6; }
+.lead { max-width:44ch;margin:14px 0 32px;font-size:1.2rem;text-wrap:pretty; }
+.acts { display:flex;flex-wrap:wrap;gap:12px; }
+.credit { position:absolute;left:24px;bottom:16px;font-size:.95rem; }
+@media(prefers-reduced-motion:no-preference) {
+    @keyframes near { from{transform:scale(1.12);opacity:0}45%{opacity:1}to{transform:none}; }
+    @keyframes rise { from{transform:translateY(115%)}to{transform:none}; }
+    @keyframes show { from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}; }
+    .photo img { animation:near 3s var(--ease) both; }
+    h1 i { animation:rise .9s .55s var(--ease) both; }
+    h1 span+span i { animation-delay:.7s; }
+    .sub { animation:show .7s 1.05s var(--ease) both; }
+    .lead { animation:show .7s 1.17s var(--ease) both; }
+    .acts { animation:show .7s 1.29s var(--ease) both; }
+}
+@media(max-width:860px) {
+    .photo { width:100%;height:68%;inset-block:0 auto; }
+    .photo img { object-position:56% 0; }
+    .shade { background:linear-gradient(to bottom,rgb(40 10 17/.6),rgb(40 10 17/.22) 50px,transparent 120px),linear-gradient(to top,#6B1E2E 42%,rgb(107 30 46/.86) 50%,rgb(107 30 46/.35) 60%,transparent 70%); }
+    .hero { min-height:max(780px,100svh); }
+    .words { flex:none;width:auto;margin:auto var(--pad) 0;padding-block:0 48px; }
+    h1 { font-size:clamp(3.2rem,16vw,5.4rem); }
+    .sub { margin-top:8px; }
+    .lead { margin:8px 0 22px;font-size:1.1rem;line-height:1.75; }
+    .acts .button { padding-inline:22px; }
+    .credit { position:static;padding:0 var(--pad) 16px; }
+}
+/* الهيدر: بيج، وشرّابة */
+:root { --head:96px;--green:#0E240C; }
+.hero { min-height:max(620px,calc(100svh - var(--head))); }
+@media(max-width:860px) {
+    :root { --head:84px; }
+    .hero { min-height:max(720px,calc(100svh - var(--head))); }
+}
+/* الهيدر المعتمد: تدرّج بيج، خط بيج، وشرّابة بتمشي مع القائمة */
+/* الخط الصغير بيبيّن أغمق، فزيتي الهيدر أفتح درجة */
+@media(max-width:860px) {
+    .credit { padding-bottom:16px; }
+}
+/* الشرّابة بتنسحب لفوق وقت النزول */
+/* ماذا نقدم: معلّقات قماش نازلة من حافة الصورة */
+:root { --soft:#34502F; }
+.offer { position:relative;overflow:hidden;padding:0 var(--pad) 120px;background:var(--beige);color:var(--green); }
+.offer h2, .offer h3, .offer p { margin:0;text-wrap:pretty; }
+.offer h2 { white-space:nowrap;font-size:clamp(2.9rem,5vw,5.2rem);font-weight:900;line-height:1.15; }
+.offer h3 { font-weight:800;line-height:1.35; }
+.cloths { display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:clamp(18px,2.4vw,40px);align-items:start; }
+.cloths .intro { padding-top:110px; }
+.cloths .lead { margin-top:18px; }
+.cloth { --c:var(--wine);position:relative;margin-top:54px;padding:44px 24px 30px;background:var(--c);color:var(--beige);transform-origin:50% -54px; }
+.cloth:nth-child(3) { --c:#D2B280;color:var(--green); }
+.cloth:nth-child(4) { --c:var(--green); }
+.cloth::before { content:'';position:absolute;inset:-54px 16% 100%;border:solid #B5873A;border-width:0 2px; }
+.cloth i { position:absolute;inset:-5px -8px auto;height:11px;border-radius:9px;background:#B5873A; }
+.cloth::after { content:'';position:absolute;inset:100% 0 auto;height:24px;background:var(--c);-webkit-mask:var(--f) 0 0/20px 24px round no-repeat;mask:var(--f) 0 0/20px 24px round no-repeat;--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M1 0L10 7L19 0M10 0V7M10 8Q7 14 6.4 21M10 8Q8.8 15 8.8 23M10 8Q11.2 15 11.2 23M10 8Q13 14 13.6 21'/%3E%3C/g%3E%3Ccircle cx='10' cy='7.6' r='2.3'/%3E%3C/svg%3E"); }
+.cloth h3 { font-size:clamp(1.6rem,2.1vw,2.1rem); }
+.cloth p { margin-top:16px;line-height:1.8; }
+.cloth .win { height:200px;margin-top:26px;overflow:hidden;border-radius:999px 999px 0 0; }
+.cloth:nth-child(3) .win { height:190px; }
+.cloth:nth-child(4) .win { height:250px; }
+.cloth .win img { width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease); }
+.cloth:hover .win img { transform:scale(1.06); }
+.cloth:nth-child(3) .win img { object-position:46% 60%; }
+.cloth:nth-child(4) .win img { object-position:50% 70%; }
+.offer .cloth:nth-child(3) p { color:var(--green);opacity:1; }
+.offer small { display:block;margin-top:18px;font-size:.95rem;color:var(--soft); }
+.cloths .lead { max-width:none;margin:18px 0 0;font-size:1.25rem;line-height:1.85;color:var(--soft); }
+@media(prefers-reduced-motion:no-preference) {
+    @keyframes fall { 0%{transform:translateY(-115%)}45%{transform:rotate(0)}60%{transform:rotate(2.4deg)}76%{transform:rotate(-1.6deg)}90%{transform:rotate(.7deg)}to{transform:none}; }
+    .js .cloth { transform:translateY(-125%); }
+    .js .in .cloth { transform:none;animation:fall 1.9s var(--ease) backwards; }
+    .js .in .cloth:nth-child(3) { animation-delay:.18s; }
+    .js .in .cloth:nth-child(4) { animation-delay:.36s; }
+}
+@media(max-width:860px) {
+    .offer { padding-bottom:100px; }
+    .cloths { grid-template-columns:1fr;gap:24px; }
+    .cloths .intro { padding-top:60px; }
+    .cloth, .cloth:nth-child(n) { min-height:0;margin:42px 12px 0;padding:34px 24px 40px;transform-origin:50% 0; }
+    .cloth::before { inset:-42px 16% 100%; }
+    .offer .cloth p { margin-top:8px; }
+    .cloth { text-align:center; }
+    .cloth:nth-child(n) .win { height:270px;margin-top:20px; }
+    .cloth:nth-child(n) { padding-bottom:24px; }
+    /* عالجوال كل قطعة بتنزل لما توصليلها */
+    .js .cloth, .js .in .cloth:nth-child(n) { transform:translateY(-40px);opacity:0;animation:none; }
+    .js .in .cloth.see:nth-child(n) { transform:none;opacity:1;animation:sway 1.3s ease-out; }
+}
+@keyframes sway { 0%{transform:translateY(-40px);opacity:0}40%{transform:rotate(1.4deg);opacity:1}70%{transform:rotate(-.8deg)}to{transform:none}; }
+@media(prefers-reduced-motion:reduce) {
+    .js .in .cloth:nth-child(n) { transform:none;opacity:1;animation:none; }
+}
+/* أبواب التراث: ستة أبواب خشب بقوس حجر، واقفين على أرضية */
+.doors { position:relative;isolation:isolate;display:flex;flex-direction:column;padding:0 var(--pad);background:var(--beige);color:var(--green);--floor:84px; }
+.doors::after { content:'';position:absolute;z-index:-1;inset:auto 0 0;height:var(--floor);background:#E6D4B5; }
+.doors .hd { display:flex;align-items:baseline;justify-content:space-between;gap:20px; }
+.doors h2 { margin:0;font-size:clamp(2.6rem,5vw,5.2rem);font-weight:900;line-height:1.15; }
+.doors small { font-size:.95rem;color:var(--soft); }
+.six { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,36px); }
+.six a { text-decoration:none; }
+.six h3 { display:flex;align-items:center;justify-content:center;height:var(--floor);margin:0;font-size:clamp(1.3rem,1.8vw,1.8rem);font-weight:800; }
+.six .button { font-size:clamp(1.15rem,1.5vw,1.5rem); }
+.gate { position:relative;display:block;aspect-ratio:1160/1770;background:url(home/tall-arch.webp) 0 0/100% 100%; }
+.hole { position:absolute;left:11.1%;right:11.1%;top:7.3%;bottom:0;overflow:hidden;border-radius:999px 999px 0 0;perspective:900px;background:#140C08; }
+.hole img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.8s var(--ease); }
+.six a:nth-child(3) img { object-position:29% 50%; }
+.six a:nth-child(5) img { object-position:49% 50%; }
+.leaf { position:absolute;inset:0 0 0 50%;background:url(home/tall-right.webp) 0 0/100% 100%;transform-origin:100% 50%;transition:transform 1.4s var(--ease),filter 1.4s; }
+.leaf+.leaf { inset:0 50% 0 0;background-image:url(home/tall-left.webp);transform-origin:0 50%; }
+.hole::after { content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 8px 20px rgb(20 10 4/.6),inset 0 0 8px rgb(20 10 4/.5);pointer-events:none; }
+.open .leaf { transform:rotateY(-78deg);filter:brightness(.62); }
+.open .leaf+.leaf { transform:rotateY(78deg); }
+.open .hole img { transform:none; }
+.doors :focus-visible { outline-color:var(--wine); }
+@media(prefers-reduced-motion:reduce) {
+    .leaf, .hole img { transition:none; }
+}
+/* على اللاب: كل سيكشين قد الشاشة بالزبط (الشاشة ناقص الهيدر) */
+@media(min-width:861px) {
+    html { scroll-padding-top:calc(var(--head) - 1px);scroll-snap-type:y proximity; }
+    :root { --full:max(500px,calc(100svh - var(--head))); }
+    .hero, .offer, .doors { height:var(--full);min-height:0;scroll-snap-align:start; }
+    h1 { font-size:min(7.2vw,17svh,7.4rem); }
+    .sub { margin-top:min(16px,1.6svh);font-size:min(2.6vw,5.4svh,2.5rem); }
+    .hero .lead { margin:min(14px,1.6svh) 0 min(32px,3.6svh);font-size:clamp(1.05rem,2.6svh,1.25rem);line-height:1.75; }
+    .words { padding-block:10px 30px; }
+    .offer { padding-bottom:0; }
+    .cloths { grid-template-columns:1.3fr 1fr 1fr 1fr;height:100%; }
+    .cloths .intro { align-self:center;padding:0; }
+    .cloths .lead { font-size:clamp(1.05rem,2.5svh,1.25rem);line-height:1.8; }
+    .cloth, .cloth:nth-child(n) { display:flex;flex-direction:column;height:calc(var(--full) - 118px);padding:clamp(20px,4svh,40px) 22px 22px; }
+    .cloth:nth-child(3) { height:calc((var(--full) - 118px)*.84); }
+    .cloth:nth-child(4) { height:calc((var(--full) - 118px)*.92); }
+    .cloth h3 { font-size:clamp(1.35rem,min(1.9vw,3.8svh),2rem);line-height:1.3; }
+    .cloth p { margin-top:min(14px,1.4svh);font-size:clamp(1rem,2.3svh,1.125rem);line-height:1.65; }
+    .cloth .win, .cloth:nth-child(n) .win { flex:1;min-height:0;height:auto;margin-top:min(28px,3.2svh); }
+    .cloth, .cloth h3, .cloth p { text-align:center; }
+    .cloths { gap:clamp(24px,3vw,52px); }
+    .cloths .lead { max-width:24ch;font-size:clamp(1.2rem,3svh,1.5rem); }
+    .doors { --floor:clamp(88px,16svh,170px); }
+    .doors .hd { flex:1;align-items:flex-end;padding-bottom:clamp(18px,3.4svh,34px); }
+    .doors h2 { font-size:min(4.6vw,9.5svh,5.8rem);line-height:1.1; }
+    .six { justify-content:space-between;gap:clamp(14px,1.5vw,30px);grid-template-columns:repeat(6,minmax(0,calc((var(--full) - var(--floor) - 17svh)*.58))); }
+    .gate { aspect-ratio:1160/2000; }
+    .hole { border-radius:50% 50% 0 0/27.5% 27.5% 0 0; }
+}
+@media(min-width:861px) and (max-aspect-ratio:3/2) {
+    .doors { height:auto;padding-top:44px; }
+}
+@media(max-width:860px) {
+    html { scroll-padding-top:84px; }
+    .doors { padding-block:20px 80px;--floor:auto; }
+    .doors::after { display:none; }
+    .doors .hd { display:block; }
+    .doors h2 { font-size:clamp(2.6rem,11vw,4rem); }
+    .six { grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:20px; }
+    .six h3 { height:auto;margin-top:12px; }
+}
+
+#cities { position:relative;margin-top:clamp(64px,13svh,130px); }
+.full small { margin:0; }
+.note { position:absolute;left:var(--pad);bottom:8px;font-size:.85rem;color:var(--soft); }
+body { background:var(--beige); }
+@media(min-width:861px) {
+    .full { height:var(--full);scroll-snap-align:start; }
+}
+.album { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4svh,28px);overflow:hidden;padding:0 var(--pad) 30px;background:var(--beige);color:var(--green); }
+.album h2 { margin:0;font-size:clamp(1.9rem,min(3.3vw,6.6svh),3.6rem);font-weight:900;line-height:1.2;text-align:center; }
+/* الكتاب: book.webp الغلاف وطبقات الورق، والصفحتين صور لحالهم عشان ينقلبوا */
+.book { position:relative;width:min(100%,calc((var(--full) - 134px)*2.2));aspect-ratio:2.2;container-type:inline-size;background:url(home/book.webp) 0 0/100% 100%;perspective:2400px;filter:drop-shadow(0 16px 18px rgb(50 28 14/.34)); }
+.leafp { position:absolute;top:3.4%;width:46.455%;height:89.6%;display:flex; }
+.book>.txt { right:3.545%; }
+.book>.img { left:3.545%;cursor:pointer; }
+.leafp.txt { flex-direction:column;justify-content:center;align-items:flex-start;padding:0 7.5% 2% 9%;background:url(home/page-right.webp) 0 0/100% 100%; }
+.leafp.img { align-items:center;justify-content:center;padding:3.6% 7% 3.6% 4.4%;background:url(home/page-left.webp) 0 0/100% 100%; }
+.leafp b { font-size:5.7cqw;font-weight:900;line-height:1.15;color:#5E1826;white-space:nowrap;mix-blend-mode:multiply; }
+.leafp p { margin:4px 0 clamp(14px,3.2svh,32px);font-size:clamp(1.1rem,2.7svh,1.5rem);font-weight:500;line-height:1.55;color:#0E240C; }
+/* الصورة ملزوقة على الورق بأربع زوايا */
+.photo9 { position:relative;width:100%;height:100%;padding:clamp(5px,.6vw,9px);background:#F3E8CF;box-shadow:0 2px 5px rgb(50 28 14/.45);transform:rotate(-.8deg); }
+.photo9 img { display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.28) saturate(.9) contrast(.96); }
+.photo9 i { position:absolute;width:clamp(20px,2.3vw,34px);aspect-ratio:1;background:#3F2419; }
+.photo9 i:nth-of-type(1) { top:-4px;left:-4px;clip-path:polygon(0 0,100% 0,0 100%); }
+.photo9 i:nth-of-type(2) { top:-4px;right:-4px;clip-path:polygon(0 0,100% 0,100% 100%); }
+.photo9 i:nth-of-type(3) { bottom:-4px;left:-4px;clip-path:polygon(0 0,100% 100%,0 100%); }
+.photo9 i:nth-of-type(4) { bottom:-4px;right:-4px;clip-path:polygon(100% 0,100% 100%,0 100%); }
+.leafp .acts { animation:none;display:flex;flex-wrap:nowrap;gap:clamp(8px,.8vw,12px);margin:0; }
+.leafp .acts>* { flex:none;white-space:nowrap; }
+.leafp .step { width:54px;padding:0; }
+.leafp .step svg { width:22px; }
+.leafp .step:hover svg { transform:none; }
+.turn { position:absolute;top:3.4%;width:46.455%;height:89.6%;z-index:4;transform-style:preserve-3d;pointer-events:none; }
+.turn.next { left:3.545%;transform-origin:100% 50%; }
+.turn.prev { right:3.545%;transform-origin:0 50%; }
+.turn .leafp { inset:0;width:100%;height:100%;backface-visibility:hidden; }
+.turn .leafp+.leafp { transform:rotateY(180deg); }
+@media(min-width:861px) and (max-width:1180px) {
+    .leafp .step { width:48px; }
+    .leafp .acts { gap:8px; }
+    .leafp .acts .button { padding-inline:14px;font-size:1rem; }
+    .leafp .acts .step { padding:0; }
+}
+@media(max-width:860px) {
+    .album { padding-block:20px 56px; }
+    .book { width:100%;aspect-ratio:auto;padding:14px;border-radius:12px;background:url(home/leather.webp) 0 0/260px; }
+    .leafp { position:relative;inset:auto!important;width:100%;height:auto; }
+    .leafp.txt { padding:10px 26px 34px;background-size:100% 200%;background-position:0 100%; }
+    .leafp.img { padding:26px 26px 14px;background-size:100% 200%;background-position:0 0;background-image:url(home/page-right.webp); }
+    .book { display:flex;flex-direction:column-reverse; }
+    .photo9 { height:auto;aspect-ratio:4/3; }
+    .leafp b { font-size:3rem; }
+}
+
+.wall5 { position:relative;display:grid;grid-template-columns:1fr 2.1fr 1fr;justify-content:center;gap:clamp(18px,2.6vw,52px);margin-top:clamp(64px,13svh,130px);padding:clamp(14px,3svh,34px) max(var(--pad),calc((100vw - var(--full)*2.25)/2)) clamp(34px,6svh,58px);background:var(--beige);color:var(--green); }
+.wall5>div { min-height:0;min-width:0; }
+.wall5 .col { display:grid;gap:clamp(14px,3.4svh,34px); }
+.wall5 .col.a { grid-template-rows:1.7fr 1fr; }
+.wall5 .col.b { grid-template-rows:1fr 1.7fr; }
+.fr { --b:round(clamp(13px,1.35vw,24px),1px);position:relative;min-height:0;min-width:0;border:var(--b) solid #4B2E1C;background:#4B2E1C;border-image:url(home/frame.webp) 90 stretch;filter:drop-shadow(0 5px 6px rgb(60 36 20/.32)); }
+.fr img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.fr.big { --b:round(clamp(22px,2.6vw,46px),1px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 5%;text-align:center;background:url(home/page-left.webp) 50% 50%/132% 118% padding-box,#4B2E1C;transform-origin:50% -12%;transition:transform 2s cubic-bezier(.2,2.1,.35,.9); }
+.wall5 h2 { margin:0;font-size:clamp(2.6rem,min(5vw,12svh),6.4rem);font-weight:900;line-height:1.15;color:#5E1826; }
+.wall5 p { margin:8px 0 clamp(16px,3.6svh,32px);font-size:clamp(1.12rem,2.9svh,1.5rem);font-weight:500;line-height:1.6;color:#0E240C; }
+.wait .fr.big { transform:rotate(-4deg); }
+@media(max-width:860px) {
+    .wall5 { grid-template-columns:1fr 1fr;gap:16px;padding:20px var(--pad) 56px; }
+    .fr.big { grid-column:1/-1;order:-1;min-height:360px; }
+    .wall5 .col.a { grid-template-rows:200px 120px; }
+    .wall5 .col.b { grid-template-rows:120px 200px; }
+}
+/* فوق صورة البداية الغامقة الشرّابة بيج */

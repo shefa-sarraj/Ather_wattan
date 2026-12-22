@@ -15,11 +15,6 @@ function arrow(): string
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m6-6-6 6 6 6"/></svg>';
 }
 
-function olive(string $class): string
-{
-    return '<img class="' . $class . '" src="' . asset('assets/olive.svg') . '" alt="" width="440" height="500">';
-}
-
 /** العرض الأصلي للصورة بالبكسل، لنعرض الصغيرة بحجم يناسبها. */
 function image_width(string $path): int
 {
@@ -141,10 +136,11 @@ function video_link($url, string $title): string
         . e($title) . ' <small>(يفتح في يوتيوب)</small></span></a>';
 }
 
-function page_header(string $title, string $active = '', string $description = ''): void
+// $own: اسم ملفات خاصة بالصفحة داخل assets، مثل home أي home.css و home.js
+function page_header(string $title, string $active = '', string $description = '', string $own = ''): void
 {
     start_session();
-    $links = ['index.php' => 'الرئيسية', 'city.php' => 'المدن', 'landmarks.php' => 'المعالم', 'shared_history.php' => 'مشاركات الناس'];
+    $links = ['index.php' => 'الرئيسية', 'city.php' => 'المدن', 'landmarks.php' => 'المعالم', 'sharing_history.php' => 'شارك تراثك'];
     $description = $description !== '' ? $description : 'موقع يوثّق مدن فلسطين ومعالمها وأكلاتها وتراثها وقصصها الشعبية.';
     ?>
 <!DOCTYPE html>
@@ -154,20 +150,25 @@ function page_header(string $title, string $active = '', string $description = '
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo e($title); ?> | أثر وطن</title>
     <meta name="description" content="<?php echo e(mb_strimwidth($description, 0, 160, '…')); ?>">
-    <meta name="theme-color" content="#f3ead9">
+    <meta name="theme-color" content="#fefcf8">
     <link rel="icon" type="image/webp" href="<?php echo e(image_url('images/logos.png', 480)); ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Markazi+Text:wght@500..700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Beiruti:wght@400..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@400;500;700;800;900&display=swap">
+    <link rel="stylesheet" href="<?php echo asset('assets/buttons.css'); ?>">
     <link rel="stylesheet" href="<?php echo asset('assets/app.css'); ?>">
     <script src="<?php echo asset('assets/app.js'); ?>" defer></script>
+    <?php if ($own): ?>
+    <link rel="stylesheet" href="<?php echo asset("assets/$own.css"); ?>">
+    <?php if (is_file(dirname(__DIR__) . "/assets/$own.js")): ?><script src="<?php echo asset("assets/$own.js"); ?>" type="module"></script><?php endif; ?>
+    <?php endif; ?>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="site-header">
     <div class="wrap">
         <a class="brand" href="index.php"><?php echo image('images/logos.png', 'أثر وطن', '110px', true); ?></a>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+        <button class="button quiet small menu-button" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
         <nav id="site-nav" aria-label="القائمة الرئيسية">
             <ul>
                 <?php foreach ($links as $href => $label): ?>
@@ -186,10 +187,11 @@ function page_header(string $title, string $active = '', string $description = '
                 <?php else: ?>
                 <li><a href="login.php"<?php echo $active === 'login.php' ? ' aria-current="page"' : ''; ?>>دخول</a></li>
                 <?php endif; ?>
-                <li><a class="button" href="sharing_history.php">شارك تراثك <?php echo arrow(); ?></a></li>
+                <li><a class="button small" href="#contact">تواصل معنا</a></li>
             </ul>
         </nav>
     </div>
+    <span class="tassel" aria-hidden="true"><svg viewBox="0 0 34 92" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M17 0V30"/><circle cx="17" cy="35" r="6" fill="currentColor" stroke="none"/><path d="M15 41Q6 52 5 82M15.5 41Q10 54 9.5 85M16 41Q13.5 56 13.5 87M17 41V88M18 41Q20.5 56 20.5 87M18.5 41Q24 54 24.5 85M19 41Q28 52 29 82"/><path d="M11.5 45h11" stroke="#d7a646" stroke-width="3.5"/></svg></span>
 </header>
 <main id="main">
     <?php
@@ -199,28 +201,18 @@ function page_footer(): void
 {
     ?>
 </main>
-<footer class="site-footer">
-    <div class="wrap">
-        <div class="rule"><?php echo emblem(4); ?></div>
-        <div class="footer-body">
-        <div>
-            <p class="footer-title" translate="no">أثر وطن</p>
-            <p>نجمع حكايات المدن الفلسطينية ومعالمها وأكلاتها وحرفها في مكان واحد.</p>
-        </div>
-        <nav aria-label="روابط الفوتر">
-            <ul>
-                <li><a href="city.php">المدن</a></li>
-                <li><a href="landmarks.php">المعالم</a></li>
-                <li><a href="shared_history.php">مشاركات الناس</a></li>
-                <li><a href="sharing_history.php">شارك تراثك</a></li>
-                <?php foreach (SOCIAL_LINKS as $label => $url): ?>
-                <li><a href="<?php echo e(safe_url($url)); ?>" target="_blank" rel="noopener"><?php echo e($label); ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-        </nav>
-        </div>
-        <p class="fine">بعض صور الموقع توضيحية ومولّدة بالذكاء الاصطناعي. © 2026 أثر وطن</p>
+<footer class="site-footer" id="contact">
+    <a class="footer-logo" href="index.php"><?php echo image('images/logos.png', 'أثر وطن', '170px'); ?></a>
+    <nav aria-label="روابط الفوتر">
+        <a href="city.php">المدن</a><a href="landmarks.php">المعالم</a><a href="shared_history.php">مشاركات الناس</a><a href="sharing_history.php">شارك تراثك</a>
+    </nav>
+    <div class="social">
+        تواصل معنا على إنستغرام وفيسبوك<bdi>athar-waten</bdi>
+        <?php foreach (SOCIAL_LINKS as $label => $url): ?>
+        <a href="<?php echo e(safe_url($url)); ?>" target="_blank" rel="noopener"><?php echo e($label); ?></a>
+        <?php endforeach; ?>
     </div>
+    <small>بعض صور الموقع توضيحية ومولّدة بالذكاء الاصطناعي. © 2026 أثر وطن</small>
 </footer>
 </body>
 </html>
@@ -231,7 +223,7 @@ function not_found(string $message, string $back, string $label): void
 {
     http_response_code(404);
     page_header($message);
-    echo '<section class="wrap empty section"><h1>' . e($message) . '</h1><p>ربما تغيّر الرابط أو كُتب بشكل غير صحيح.</p><a class="button" href="' . e($back) . '">' . e($label) . '</a></section>';
+    echo '<section class="wrap empty page-body"><h1>' . e($message) . '</h1><p>ربما تغيّر الرابط أو كُتب بشكل غير صحيح.</p><a class="button" href="' . e($back) . '">' . e($label) . '</a></section>';
     page_footer();
     exit;
 }
