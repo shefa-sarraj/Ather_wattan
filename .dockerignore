@@ -1,0 +1,11 @@
+.git
+plan
+deploy
+.claude
+includes/config.php
+includes/config.local.php
+uploads/*
+!uploads/.htaccess
+*.sql
+README.md
+render.yaml

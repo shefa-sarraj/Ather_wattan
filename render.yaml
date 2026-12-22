@@ -1,0 +1,21 @@
+# Render: الموقع من Dockerfile على الخطة المجانية. قيم قاعدة البيانات بتنكتب بلوحة Render، مش هون.
+services:
+  - type: web
+    name: athar-wattan
+    runtime: docker
+    plan: free
+    branch: security-hardening
+    healthCheckPath: /index.php
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: defaultdb
+      - key: DB_SSL
+        value: "1"
