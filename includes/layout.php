@@ -227,3 +227,14 @@ function not_found(string $message, string $back, string $label): void
     page_footer();
     exit;
 }
+
+// باب صفحتي الدخول والتسجيل: قوس حجري وباب خشب مسكّر، ووراه صورة بتبيّن لما ينفتح (assets/account.css)
+function gate_door(string $photo): void
+{
+    ?>
+    <div class="gate" aria-hidden="true">
+        <span class="key"></span>
+        <div class="door"><img src="<?php echo e($photo); ?>" alt="" loading="lazy"><span class="light"></span><span class="leaf r"></span><span class="leaf l"></span></div>
+    </div>
+    <?php
+}

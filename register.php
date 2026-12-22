@@ -74,6 +74,6 @@ page_header('إنشاء حساب', 'login.php', '', 'account');
     </form>
     <?php endif; ?>
     </section>
-    <div class="fr"><img src="assets/home/tatreez.webp" alt="" width="520" height="650"></div>
+    <?php gate_door('assets/home/hero.webp'); ?>
 </div>
 <?php page_footer();

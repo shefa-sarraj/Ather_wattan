@@ -6,6 +6,9 @@ start_session();
 
 $error_message = '';
 $email = '';
+// بعد الدخول الناجح بنرجع لنفس الصفحة (عشان التحديث ما يعيد إرسال الفورم)، وهون بتنفتح البوابة
+$welcome = $_SERVER['REQUEST_METHOD'] === 'GET' ? ($_SESSION['welcome'] ?? null) : null;
+unset($_SESSION['welcome']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = post_text('Email');
@@ -38,7 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // الرجوع إلى صفحة المشاركة إذا كان المستخدم قادماً منها
             $next = $_SESSION['after_login'] ?? 'index.php';
             unset($_SESSION['after_login']);
-            header('Location: ' . $next);
+            $_SESSION['welcome'] = ['next' => $next, 'name' => $user['username']];
+            header('Location: login.php');
             exit();
         }
 
@@ -50,7 +54,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 page_header('دخول', 'login.php', '', 'account');
 ?>
-<div class="acc">
+<?php if ($welcome): ?>
+<div class="acc enter" data-next="<?php echo e($welcome['next']); ?>">
+    <section class="paper" role="status">
+    <h1>أهلاً، <bdi><?php echo e($welcome['name']); ?></bdi></h1>
+    <p class="swap">جارٍ فتح البوابة…</p>
+    <noscript><meta http-equiv="refresh" content="1;url=<?php echo e($welcome['next']); ?>"><a href="<?php echo e($welcome['next']); ?>">ادخل</a></noscript>
+    </section>
+<?php else: ?>
+<div class="acc<?php echo $error_message !== '' ? ' locked' : ''; ?>">
     <section class="paper">
     <h1>تسجيل الدخول</h1>
     <p class="swap">ليس لديك حساب؟ <a href="register.php">أنشئ حساباً</a></p>
@@ -66,6 +78,8 @@ page_header('دخول', 'login.php', '', 'account');
         <button class="button" type="submit">دخول</button>
     </form>
     </section>
-    <div class="fr"><img src="assets/home/dress.webp" alt="" width="520" height="650"></div>
+<?php endif; ?>
+    <?php gate_door('assets/home/hero.webp'); ?>
 </div>
+<span class="veil" aria-hidden="true"></span>
 <?php page_footer();
