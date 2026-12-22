@@ -4,7 +4,7 @@ require_once dirname(__DIR__) . '/connection.php';
 require_once __DIR__ . '/layout.php';
 require_once __DIR__ . '/map.php';
 
-function load_city(mysqli $conn): array
+function load_city(PDO $conn): array
 {
     $city = db_query($conn, 'SELECT * FROM cities WHERE id = ?', 'i', [(int) ($_GET['id'] ?? 0)])->fetch_assoc();
     if (!$city) {

@@ -16,7 +16,7 @@ const LANDMARK_SPOTS = [
     'acre-citadel' => [[35.07, 32.92, 'east', 12], [5, 9, 17, 13], 'r'],
 ];
 
-$landmarks = array_column(db_query($conn, 'SELECT slug, name, place, kind, summary FROM landmarks')->fetch_all(MYSQLI_ASSOC), null, 'slug');
+$landmarks = array_column(db_query($conn, 'SELECT slug, name, place, kind, summary FROM landmarks')->fetch_all(), null, 'slug');
 $spots = array_intersect_key(LANDMARK_SPOTS, $landmarks);
 $pins = [];
 $pin_of_place = [];

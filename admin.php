@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $message = $_SESSION['admin_message'] ?? '';
 unset($_SESSION['admin_message']);
-$counts = array_column(db_query($conn, 'SELECT status, COUNT(*) AS total FROM user_contributions GROUP BY status')->fetch_all(MYSQLI_ASSOC), 'total', 'status');
+$counts = array_column(db_query($conn, 'SELECT status, COUNT(*) AS total FROM user_contributions GROUP BY status')->fetch_all(), 'total', 'status');
 $contributions = db_query(
     $conn,
     'SELECT uc.*, c.name AS city_name, u.username FROM user_contributions uc
@@ -42,7 +42,7 @@ $contributions = db_query(
      WHERE uc.status = ? ORDER BY uc.created_at LIMIT 50',
     's',
     [$status]
-)->fetch_all(MYSQLI_ASSOC);
+)->fetch_all();
 page_header('مراجعة المشاركات', 'admin.php');
 ?>
 <section class="page-top">

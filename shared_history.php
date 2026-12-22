@@ -9,7 +9,7 @@ $contributions = db_query(
      JOIN users u ON uc.user_id = u.id
      WHERE uc.status = 'approved'
      ORDER BY uc.created_at DESC LIMIT 100"
-)->fetch_all(MYSQLI_ASSOC);
+)->fetch_all();
 page_header('مشاركات الناس', 'shared_history.php', 'حكايات ووصفات وصور شاركها زوار أثر وطن.', 'share');
 ?>
 <header class="share-top">

@@ -68,13 +68,19 @@ function post_text(string $name): string
     return is_string($value) ? trim($value) : '';
 }
 
-/** تنفيذ استعلام بقيم منفصلة عن نص SQL. يرجع النتيجة لاستعلامات SELECT. */
-function db_query(mysqli $conn, string $sql, string $types = '', array $params = [])
+/** نتيجة استعلام: fetch_all() للكل، fetch_assoc() لصف واحد، أو foreach مباشرة. */
+final class DbResult implements IteratorAggregate
+{
+    public function __construct(private PDOStatement $stmt) {}
+    public function fetch_all(): array { return $this->stmt->fetchAll(); }
+    public function fetch_assoc(): ?array { return $this->stmt->fetch() ?: null; }
+    public function getIterator(): Iterator { return $this->stmt->getIterator(); }
+}
+
+/** تنفيذ استعلام بقيم منفصلة عن نص SQL. $types باقية للتوافق ولا تُستخدم. */
+function db_query(PDO $conn, string $sql, string $types = '', array $params = []): DbResult
 {
     $stmt = $conn->prepare($sql);
-    if ($params) {
-        $stmt->bind_param($types, ...$params);
-    }
-    $stmt->execute();
-    return $stmt->get_result();
+    $stmt->execute(array_values($params));
+    return new DbResult($stmt);
 }

@@ -1,10 +1,8 @@
 <?php
-// الاتصال بقاعدة البيانات. لا تكتب كلمات السر هنا: انظر includes/config.example.php
+// الاتصال بقاعدة البيانات (MySQL على الجهاز، أو PostgreSQL على Render). لا تكتب كلمات السر هنا: انظر includes/config.example.php
 require_once __DIR__ . '/includes/bootstrap.php';
 
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-$conn = (function (): mysqli {
+$conn = (function (): PDO {
     $config = [];
     // config.local.php للجهاز المحلي، و config.php للاستضافة
     foreach (['config.local.php', 'config.php'] as $file) {
@@ -14,25 +12,41 @@ $conn = (function (): mysqli {
         }
     }
 
-    // متغيرات البيئة لها الأولوية إن وجدت
-    foreach (['host' => 'DB_HOST', 'user' => 'DB_USER', 'password' => 'DB_PASSWORD', 'name' => 'DB_NAME', 'port' => 'DB_PORT', 'ssl' => 'DB_SSL'] as $key => $env) {
-        if (getenv($env) !== false) {
-            $config[$key] = getenv($env);
+    // DATABASE_URL زي اللي بيعطيه Aiven أو Neon: postgres://user:password@host:port/name?sslmode=require
+    $url = getenv('DATABASE_URL') ?: ($config['url'] ?? '');
+    if ($url !== '') {
+        $parts = parse_url($url);
+        parse_str($parts['query'] ?? '', $query);
+        $config = [
+            'driver' => str_starts_with($parts['scheme'] ?? '', 'postgres') ? 'pgsql' : 'mysql',
+            'host' => $parts['host'] ?? '',
+            'port' => $parts['port'] ?? null,
+            'user' => rawurldecode($parts['user'] ?? ''),
+            'password' => rawurldecode($parts['pass'] ?? ''),
+            'name' => ltrim($parts['path'] ?? '', '/'),
+            'sslmode' => $query['sslmode'] ?? null,
+        ];
+    }
+
+    $driver = ($config['driver'] ?? 'mysql') === 'pgsql' ? 'pgsql' : 'mysql';
+    $host = $config['host'] ?? 'localhost';
+    $name = $config['name'] ?? '';
+    if ($driver === 'pgsql') {
+        $dsn = "pgsql:host=$host;port=" . ($config['port'] ?? 5432) . ";dbname=$name";
+        if (!empty($config['sslmode'])) {
+            $dsn .= ';sslmode=' . $config['sslmode'];
         }
+    } else {
+        $dsn = "mysql:host=$host;port=" . ($config['port'] ?? 3306) . ";dbname=$name;charset=utf8mb4";
     }
 
     try {
-        $db = mysqli_init();
-        // قواعد البيانات السحابية (زي Aiven) بتطلب اتصال مشفّر
-        $flags = 0;
-        if (!empty($config['ssl'])) {
-            $db->ssl_set(null, null, null, null, null);
-            $flags = MYSQLI_CLIENT_SSL | MYSQLI_CLIENT_SSL_DONT_VERIFY_SERVER_CERT;
-        }
-        $db->real_connect($config['host'] ?? '', $config['user'] ?? '', $config['password'] ?? '', $config['name'] ?? '', (int) ($config['port'] ?? 3306), null, $flags);
-        $db->set_charset('utf8mb4');
-        return $db;
-    } catch (mysqli_sql_exception $e) {
+        return new PDO($dsn, $config['user'] ?? '', $config['password'] ?? '', [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+    } catch (PDOException $e) {
         error_log('Database connection failed: ' . $e->getMessage());
         http_response_code(503);
         exit('الموقع غير متاح حالياً، يرجى المحاولة لاحقاً.');

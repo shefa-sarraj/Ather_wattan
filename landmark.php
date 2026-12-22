@@ -6,8 +6,8 @@ $landmark = db_query($conn, 'SELECT * FROM landmarks WHERE slug = ?', 's', [$slu
 if (!$landmark) {
     not_found('المعلم غير موجود', 'landmarks.php', 'كل المعالم');
 }
-$images = db_query($conn, 'SELECT path, alt FROM landmark_images WHERE landmark_id = ? ORDER BY sort_order', 'i', [$landmark['id']])->fetch_all(MYSQLI_ASSOC);
-$others = db_query($conn, 'SELECT slug, name, city_id FROM landmarks WHERE id <> ? ORDER BY (city_id <=> ?) DESC, id <= ?, id', 'iii', [$landmark['id'], $landmark['city_id'], $landmark['id']])->fetch_all(MYSQLI_ASSOC);
+$images = db_query($conn, 'SELECT path, alt FROM landmark_images WHERE landmark_id = ? ORDER BY sort_order', 'i', [$landmark['id']])->fetch_all();
+$others = db_query($conn, 'SELECT slug, name, city_id FROM landmarks WHERE id <> ? ORDER BY CASE WHEN city_id = ? THEN 0 ELSE 1 END, CASE WHEN id <= ? THEN 1 ELSE 0 END, id', 'iii', [$landmark['id'], $landmark['city_id'], $landmark['id']])->fetch_all();
 // المجسّم بلا خلفية من صفحة الخريطة. المعلم الذي لا مجسّم له لا يظهر بين "معالم أخرى".
 $model = fn (string $slug): string => is_file(__DIR__ . "/assets/landmarks/$slug.webp") ? "assets/landmarks/$slug.webp" : '';
 $others = array_slice(array_filter($others, fn ($other) => $model($other['slug']) !== ''), 0, 3);

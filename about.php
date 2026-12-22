@@ -3,7 +3,7 @@
 require_once __DIR__ . '/includes/city.php';
 $city = load_city($conn);
 $id = (int) $city['id'];
-$rows = fn (string $sql): array => db_query($conn, $sql, 'i', [$id])->fetch_all(MYSQLI_ASSOC);
+$rows = fn (string $sql): array => db_query($conn, $sql, 'i', [$id])->fetch_all();
 
 $history = trim($rows('SELECT brief_history FROM city_info WHERE city_id = ?')[0]['brief_history'] ?? '');
 $landmarks = $rows('SELECT slug, name, summary FROM landmarks WHERE city_id = ?');

@@ -38,8 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [$username, $email, password_hash($password, PASSWORD_BCRYPT)]
             );
             $registered = true;
-        } catch (mysqli_sql_exception $e) {
-            if ($e->getCode() !== 1062) { // 1062: قيمة مكررة
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() !== '23000' && (string) $e->getCode() !== '23505') { // قيمة مكررة: 23000 بـMySQL و 23505 بـPostgreSQL
                 throw $e;
             }
             $error_message = 'اسم المستخدم أو البريد الإلكتروني مستخدم مسبقاً';

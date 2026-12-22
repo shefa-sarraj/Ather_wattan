@@ -19,10 +19,10 @@ function password_matches(string $input, string $stored): bool
  * تشفير كلمات السر القديمة على دفعات صغيرة مع كل محاولة دخول،
  * لأن الاستضافة لا تسمح بتشغيل سكربت من سطر الأوامر.
  */
-function hash_legacy_passwords(mysqli $conn, int $limit = 5): void
+function hash_legacy_passwords(PDO $conn, int $limit = 5): void
 {
     $rows = db_query($conn, "SELECT id, password FROM users WHERE password NOT LIKE '$2y$%' LIMIT $limit");
-    foreach ($rows->fetch_all(MYSQLI_ASSOC) as $row) {
+    foreach ($rows->fetch_all() as $row) {
         if (!is_hashed($row['password'])) {
             $hash = password_hash($row['password'], PASSWORD_BCRYPT);
             db_query($conn, 'UPDATE users SET password = ? WHERE id = ? AND password = ?', 'sis', [$hash, $row['id'], $row['password']]);
@@ -30,25 +30,25 @@ function hash_legacy_passwords(mysqli $conn, int $limit = 5): void
     }
 }
 
-function too_many_attempts(mysqli $conn, string $email, string $ip): bool
+function too_many_attempts(PDO $conn, string $email, string $ip): bool
 {
     $row = db_query(
         $conn,
         'SELECT COUNT(*) AS total FROM login_attempts
-         WHERE email = ? AND ip = ? AND attempted_at > NOW() - INTERVAL ' . LOGIN_WINDOW_MINUTES . ' MINUTE',
-        'ss',
-        [$email, $ip]
+         WHERE email = ? AND ip = ? AND attempted_at > ?',
+        'sss',
+        [$email, $ip, date('Y-m-d H:i:s', time() - LOGIN_WINDOW_MINUTES * 60)]
     )->fetch_assoc();
     return $row['total'] >= LOGIN_MAX_ATTEMPTS;
 }
 
-function record_failed_attempt(mysqli $conn, string $email, string $ip): void
+function record_failed_attempt(PDO $conn, string $email, string $ip): void
 {
-    db_query($conn, 'INSERT INTO login_attempts (email, ip) VALUES (?, ?)', 'ss', [$email, $ip]);
-    db_query($conn, 'DELETE FROM login_attempts WHERE attempted_at < NOW() - INTERVAL 1 DAY');
+    db_query($conn, 'INSERT INTO login_attempts (email, ip, attempted_at) VALUES (?, ?, ?)', 'sss', [$email, $ip, date('Y-m-d H:i:s')]);
+    db_query($conn, 'DELETE FROM login_attempts WHERE attempted_at < ?', 's', [date('Y-m-d H:i:s', time() - 86400)]);
 }
 
-function clear_attempts(mysqli $conn, string $email, string $ip): void
+function clear_attempts(PDO $conn, string $email, string $ip): void
 {
     db_query($conn, 'DELETE FROM login_attempts WHERE email = ? AND ip = ?', 'ss', [$email, $ip]);
 }

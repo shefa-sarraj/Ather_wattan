@@ -70,7 +70,7 @@ $mine = db_query(
      WHERE uc.user_id = ? ORDER BY uc.id DESC',
     'i',
     [$_SESSION['user_id']]
-)->fetch_all(MYSQLI_ASSOC);
+)->fetch_all();
 $statuses = ['pending' => 'قيد المراجعة', 'approved' => 'منشورة', 'rejected' => 'لم تُقبل'];
 
 page_header('شارك تراثك', 'sharing_history.php', 'شارك حكاية أو وصفة أو صورة من تراث مدينتك.', 'share');
