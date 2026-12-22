@@ -116,9 +116,9 @@ function save(string $name, string $svg): void
 
 // 1. البانر
 $phone = (function () use ($shots) {
-    $s = imagecreatefrompng("$shots/phone.png");
-    $d = imagecreatetruecolor(195, 422);
-    imagecopyresampled($d, $s, 0, 0, 0, 0, 195, 422, imagesx($s), imagesy($s));
+    $s = imagecreatefrompng("$shots/m-scroll.png");
+    $d = imagecreatetruecolor(300, 650);
+    imagecopyresampled($d, $s, 0, 0, 0, 0, 300, 650, imagesx($s), imagesy($s));
     ob_start(); imagejpeg($d, null, 76);
     return 'data:image/jpeg;base64,' . base64_encode(ob_get_clean());
 })();
@@ -126,11 +126,11 @@ $banner = window_shot(560, 70, 520, shot("$shots/home.png", 1040, 650), '', -3)
     . <<<S
 
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.9s" dur="0.9s" fill="freeze"/>
-    <g transform="rotate(5 1075 300)">
-      <clipPath id="phone"><rect x="1000" y="150" width="150" height="300" rx="20"/></clipPath>
-      <g filter="url(#shadow)"><rect x="992" y="142" width="166" height="316" rx="26" fill="#1B2A4A"/></g>
-      <image x="1000" y="150" width="150" height="325" clip-path="url(#phone)" preserveAspectRatio="xMidYMin slice" href="$phone"/>
-      <rect x="992" y="142" width="166" height="316" rx="26" fill="none" stroke="#EFE6DF" stroke-opacity="0.35"/>
+    <g transform="rotate(5 1075 280)">
+      <clipPath id="phone"><rect x="1000" y="118" width="150" height="325" rx="20"/></clipPath>
+      <g filter="url(#shadow)"><rect x="992" y="110" width="166" height="341" rx="26" fill="#1B2A4A"/></g>
+      <image x="1000" y="118" width="150" height="325" clip-path="url(#phone)" preserveAspectRatio="xMidYMin slice" href="$phone"/>
+      <rect x="992" y="110" width="166" height="341" rx="26" fill="none" stroke="#EFE6DF" stroke-opacity="0.35"/>
     </g>
   </g>
 S
@@ -143,7 +143,7 @@ S
     <text x="100" y="335" font-family="SANSF" font-size="20" fill="#D9CCC4">Palestinian heritage, displayed like a museum.</text>
     <text x="100" y="395" font-family="SANSF" font-size="14" fill="#D9CCC4" fill-opacity="0.85">Arabic · Right to left · Mobile first</text>
 S);
-save('banner', card(1200, 460, 'Ather Wattan: Palestinian heritage, displayed like a museum. Screenshots of the home page on a laptop and of a city page on a phone.', '', $banner));
+save('banner', card(1200, 460, 'Ather Wattan: Palestinian heritage, displayed like a museum. Screenshots of the home page on a laptop and of the Dome of the Rock page on a phone.', '', $banner));
 
 // 2. عن المشروع
 $about = appear(0.2, <<<S

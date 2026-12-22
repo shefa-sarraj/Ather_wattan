@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://athar-wattan.onrender.com"><img src="./docs/readme/banner.svg" width="100%" alt="Ather Wattan: Palestinian heritage, displayed like a museum. Screenshots of the home page on a laptop and of a city page on a phone." /></a>
+  <a href="https://athar-wattan.onrender.com"><img src="./docs/readme/banner.svg" width="100%" alt="Ather Wattan: Palestinian heritage, displayed like a museum. Screenshots of the home page on a laptop and of the Dome of the Rock page on a phone." /></a>
 </p>
 
 <p align="center">
