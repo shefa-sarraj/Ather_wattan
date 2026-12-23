@@ -5,6 +5,7 @@ import { button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/Notice";
 import { sendShare, type ShareState } from "@/lib/actions/share";
 import styles from "./share.module.css";
+import { shrinkImage } from "./shrinkImage";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -22,10 +23,20 @@ export function ShareForm({ kinds, cities }: Props) {
     if (!state.error) setPreview(null);
   }
 
-  function pick(input: HTMLInputElement) {
-    const file = input.files?.[0];
-    input.setCustomValidity(file && file.size > MAX_BYTES ? "حجم الصورة أكبر من 5 ميغابايت" : "");
+  async function pick(input: HTMLInputElement) {
+    let file = input.files?.[0];
+    const tooBig = !!file && file.size > MAX_BYTES;
+    input.setCustomValidity(tooBig ? "حجم الصورة أكبر من 5 ميغابايت" : "");
     input.reportValidity();
+    if (file && !tooBig) {
+      const small = await shrinkImage(file).catch(() => file!);
+      if (small !== file) {
+        const list = new DataTransfer();
+        list.items.add(small);
+        input.files = list.files;
+        file = small;
+      }
+    }
     if (preview) URL.revokeObjectURL(preview);
     setPreview(file ? URL.createObjectURL(file) : null);
   }

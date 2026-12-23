@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { rm } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { localDb } from "./local-db";
 
@@ -13,6 +14,10 @@ const password = randomBytes(12).toString("base64url");
 const story = `حكاية من الفحص التلقائي ${Date.now()}`;
 
 test.afterAll(async () => {
+  const images = await sql<{ image: string }[]>`
+    SELECT image FROM user_contributions
+    WHERE image LIKE 'uploads/%' AND user_id IN (SELECT id FROM users WHERE email = ${email})`;
+  for (const { image } of images) await rm(`public/${image}`, { force: true });
   await sql`DELETE FROM user_contributions WHERE user_id IN (SELECT id FROM users WHERE email = ${email})`;
   await sql`DELETE FROM login_attempts WHERE email = ${email}`;
   await sql`DELETE FROM users WHERE email = ${email}`;
@@ -59,6 +64,26 @@ test("الدخول والمشاركة والمراجعة", async ({ page }) => {
 
   await page.getByText("وصفة أكل").click();
   await page.getByLabel("احكيلنا").fill(story);
+
+  // صورة 4.3 ميغابايت: المتصفح بيصغّرها لتحت 4 قبل ما تنبعت (حد الاستضافة 4.5)
+  const sizes = await page.evaluate(async () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 1300, height: 1100 });
+    const context = canvas.getContext("2d")!;
+    const noise = context.createImageData(1300, 1100);
+    for (let i = 0; i < noise.data.length; i++) noise.data[i] = i % 4 === 3 ? 255 : Math.random() * 256;
+    context.putImageData(noise, 0, 0);
+    const blob = await new Promise<Blob>((done) => canvas.toBlob((b) => done(b!), "image/png"));
+    const input = document.querySelector<HTMLInputElement>("input[type=file]")!;
+    const list = new DataTransfer();
+    list.items.add(new File([blob], "big.png", { type: "image/png" }));
+    input.files = list.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((done) => setTimeout(done, 3000));
+    return [blob.size, input.files![0].size];
+  });
+  expect(sizes[0]).toBeGreaterThan(4 * 1024 * 1024);
+  expect(sizes[1]).toBeLessThanOrEqual(4 * 1024 * 1024);
+  await expect(page.getByAltText("معاينة الصورة المختارة")).toBeVisible();
   await page.getByRole("button", { name: "أرسل المشاركة" }).click();
   await expect(page.getByRole("main").getByRole("status").filter({ hasText: "تم إرسال مشاركتك" })).toBeVisible();
   await expect(page.locator("section li").filter({ hasText: "وصفة أكل" }).first()).toContainText("قيد المراجعة");
