@@ -20,17 +20,23 @@ export async function generateStaticParams() {
   );
 }
 
-async function load(params: PageProps<"/cities/[id]/[[...section]]">["params"]) {
+/** المدينة والقسم المفتوح من الرابط، أو null إذا الرابط غلط. */
+async function find(params: PageProps<"/cities/[id]/[[...section]]">["params"]) {
   const { id, section = [] } = await params;
   const open = (section.length === 0 ? "about" : section.length === 1 ? section[0] : "") as Section;
-  if (!/^\d+$/.test(id) || !SECTIONS.includes(open)) notFound();
+  if (!/^\d+$/.test(id) || !SECTIONS.includes(open)) return null;
   const city = await getCityBook(Number(id));
-  if (!city) notFound();
-  return { city, open };
+  return city && { city, open };
+}
+
+async function load(params: PageProps<"/cities/[id]/[[...section]]">["params"]) {
+  return (await find(params)) ?? notFound();
 }
 
 export async function generateMetadata({ params }: PageProps<"/cities/[id]/[[...section]]">): Promise<Metadata> {
-  const { city, open } = await load(params);
+  const found = await find(params);
+  if (!found) return { title: "المدينة غير موجودة" };
+  const { city, open } = found;
   const titles: Record<Section, string> = {
     about: city.name,
     food: `أكلات ${city.name}`,

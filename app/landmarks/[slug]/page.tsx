@@ -22,8 +22,8 @@ async function load(params: PageProps<"/landmarks/[slug]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/landmarks/[slug]">): Promise<Metadata> {
-  const landmark = await load(params);
-  return { title: landmark.name, description: landmark.summary };
+  const landmark = await getLandmark((await params).slug);
+  return landmark ? { title: landmark.name, description: landmark.summary } : { title: "المعلم غير موجود" };
 }
 
 // الرابط بيتقرأ جوّا Suspense: الانتقال للصفحة بيبيّن العصايتين فوراً، وبعدها بتنفتح المخطوطة
