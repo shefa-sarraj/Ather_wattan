@@ -1,0 +1,45 @@
+/* شارك تراثك: الزائر بيكتب رسالة على ورق قديم بختم شمع */
+.form { --brown: #8c6a44; --wine: #5e1826; }
+.notice { max-width: 860px; margin: 24px 10px 0; }
+
+/* ورقة الرسالة */
+.letter { position: relative; max-width: 860px; margin: clamp(26px, 5svh, 46px) 10px 0; padding: 96px clamp(26px, 6vw, 86px) clamp(46px, 6vw, 80px); background: url(/assets/home/page-left.webp) 0 0 / 150% 100%; filter: drop-shadow(0 10px 12px rgb(60 36 20 / .3)); }
+.letter::after { content: ""; position: absolute; top: 22px; left: 26px; width: clamp(70px, 8vw, 104px); aspect-ratio: 1; background: url(/assets/share/wax.webp) 0 0 / contain no-repeat; pointer-events: none; }
+.letter form { display: grid; gap: 22px; }
+.letter label:not(.pick), .letter legend { display: block; margin-bottom: 6px; padding: 0; font-size: 1.25rem; font-weight: 800; color: var(--wine); }
+.kinds { min-width: 0; margin: 0; padding: 0; border: 0; }
+.kinds > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.letter .kinds label { position: relative; margin: 0; cursor: pointer; }
+.kinds input { position: absolute; opacity: 0; pointer-events: none; }
+.kinds span { display: block; padding: 9px 16px 7px; border: 1.6px dashed var(--brown); border-radius: 4px; font-size: 1.05rem; font-weight: 700; color: #3b2415; transition: background .25s, color .25s, border-color .25s; }
+.kinds label:hover span { border-color: var(--color-olive); color: var(--color-olive); }
+.kinds input:checked + span { border-style: solid; border-color: var(--color-olive); background: var(--color-olive); color: var(--color-beige); }
+.kinds input:focus-visible + span { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.letter select, .letter textarea { width: 100%; max-width: 100%; min-height: 50px; padding: 8px 4px; border: 0; border-bottom: 2px solid var(--brown); border-radius: 0; background: transparent; color: var(--color-ink); font-size: 1.2rem; font-weight: 500; line-height: 1.9; }
+.letter select:focus, .letter textarea:focus { outline: 0; border-color: var(--color-olive); box-shadow: 0 2px 0 var(--color-olive); }
+.letter textarea { resize: vertical; padding-top: 0; line-height: 38px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='38'%3E%3Cpath d='M0 37.5h8' stroke='%238C6A44' stroke-opacity='.45'/%3E%3C/svg%3E") 0 6px; }
+.attach { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.attach input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.attach input:focus-visible + .pick { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.attach .hint { margin: 0; font-size: .98rem; line-height: 1.7; color: #5b3a22; }
+.preview { flex-basis: 100%; max-width: 260px; max-height: 200px; width: auto; height: auto; padding: 7px; background: #fbf6e9; box-shadow: 0 3px 7px rgb(40 20 10 / .4); object-fit: cover; }
+.send { justify-self: start; min-width: 200px; }
+
+/* مشاركاتي */
+.mine { --brown: #8c6a44; max-width: 860px; margin: clamp(40px, 7svh, 64px) auto 0; padding: 0 20px; }
+.mine h2 { font-size: clamp(1.7rem, 2.4vw, 2.4rem); font-weight: 900; line-height: 1.2; }
+.mine ul { margin: 14px 0 0; }
+.mine li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 14px 0; border-bottom: 1.5px dashed var(--brown); font-size: 1.1rem; }
+.mine strong { font-weight: 800; }
+.pending { color: #7a4a2b; }
+.approved { color: var(--color-olive); }
+.rejected { color: #5e1826; }
+:global(body):has(.letter) > footer { margin-top: clamp(50px, 9svh, 96px); }
+
+@media (width >= 861px) {
+  .notice { margin-inline: auto; }
+  .letter { margin-inline: auto; padding-top: clamp(40px, 5vw, 72px); background-size: 114% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinds span { transition: none; }
+}

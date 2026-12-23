@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "@/components/heritage/board.module.css";
 import { button } from "@/components/ui/button";
+import { DateTag } from "@/components/ui/DateTag";
 import { Lines } from "@/components/ui/RichText";
 import { getApprovedShares, type Share } from "@/lib/shares";
 
@@ -10,9 +11,6 @@ export const metadata: Metadata = {
   title: "مشاركات الناس",
   description: "حكايات ووصفات وصور شاركها زوار أثر وطن.",
 };
-
-const day = (date: Date) => date.toISOString().slice(0, 10);
-const shown = (date: Date) => day(date).split("-").reverse().join("/");
 
 export default async function SharesPage() {
   const shares = await getApprovedShares();
@@ -47,7 +45,7 @@ function Note({ share }: { share: Share }) {
       {share.image && <Image src={share.image} alt={`${share.kind} من ${share.city}`} width={660} height={500} sizes="330px" />}
       <h2>{share.kind} من {share.city}</h2>
       {share.content && <p><Lines value={share.content} /></p>}
-      <small>{share.author}، <time dateTime={day(share.createdAt)}>{shown(share.createdAt)}</time></small>
+      <small>{share.author}، <DateTag date={share.createdAt} /></small>
     </article>
   );
 }

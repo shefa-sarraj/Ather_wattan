@@ -1,0 +1,50 @@
+/* الدخول والتسجيل: الفورم على ورقة رسالة بختم شمع، وجنبها باب خشب مسكّر بقوس حجري.
+   الباب ما بينفتح إلا لما الدخول ينجح (.enter)، وبعدها الزائر بيفوت منه عالصفحة. */
+.acc { --brown: #8c6a44; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 400px); justify-content: center; align-items: end; gap: clamp(30px, 5vw, 80px); padding: clamp(96px, 14svh, 124px) 16px 0; }
+.paper { position: relative; padding: clamp(40px, 5vw, 64px) clamp(28px, 4.5vw, 60px) clamp(44px, 5vw, 64px); background: url(/assets/home/page-left.webp) 0 0 / 114% 100%; filter: drop-shadow(0 10px 12px rgb(60 36 20 / .3)); }
+.paper::after { content: ""; position: absolute; top: 20px; left: 22px; width: clamp(62px, 6vw, 86px); aspect-ratio: 1; background: url(/assets/share/wax.webp) 0 0 / contain no-repeat; pointer-events: none; }
+.paper, .paper form { display: grid; gap: 18px; }
+.paper h1 { font-size: clamp(2.3rem, 3.6vw, 3.6rem); font-weight: 900; line-height: 1.1; }
+.paper .swap { font-size: 1.1rem; }
+.paper .swap a { color: #5e1826; font-weight: 800; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.paper .swap a:hover { text-decoration-thickness: 2px; }
+.paper label { display: block; margin-bottom: 4px; font-size: 1.15rem; font-weight: 800; color: #5e1826; }
+.paper input { width: 100%; max-width: 100%; min-height: 50px; padding: 8px 4px; border: 0; border-bottom: 2px solid var(--brown); border-radius: 0; background: transparent; color: var(--color-ink); font-size: 1.2rem; font-weight: 500; line-height: 1.6; text-align: right; }
+.paper input:focus { outline: 0; border-color: var(--color-olive); box-shadow: 0 2px 0 var(--color-olive); }
+.paper .hint { margin-top: 4px; font-size: .98rem; line-height: 1.7; color: #5b3a22; }
+.paper .send { justify-self: start; min-width: 180px; margin-top: 6px; }
+
+/* الباب: راس القوس صورة، والعمودين بيتكرروا حسب الطول، فالحجر ما بينمط */
+.gate { position: relative; container-type: inline-size; filter: drop-shadow(0 10px 12px rgb(50 28 14 / .3)); }
+.gate::before, .gate::after { content: ""; position: absolute; left: 0; right: 0; z-index: 3; pointer-events: none; }
+.gate::before { top: 0; height: 75.69cqw; background: url(/assets/account/arch-top.webp) 0 0 / 100% 100% no-repeat; }
+.gate::after { top: 75.69cqw; bottom: 0; background: url(/assets/account/arch-col.webp) 0 0 / 100% auto repeat-y; }
+.door { position: relative; margin: 10.8cqw 11.4cqw 0; min-height: 118cqw; border-radius: 38.6cqw 38.6cqw 0 0; overflow: hidden; perspective: 1400px; background: #2a1a10; }
+.door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45); }
+.light { position: absolute; inset: 0; z-index: 1; background: #fff4dc; opacity: 0; mix-blend-mode: soft-light; }
+.leaf { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%; background: url(/assets/home/tall-right.webp) 0 0 / 100% 100%; }
+.leaf.r { right: 0; transform-origin: 100% 50%; }
+.leaf.l { left: 0; background-image: url(/assets/home/tall-left.webp); transform-origin: 0 50%; }
+.key { position: absolute; z-index: 4; top: 41%; left: -7%; width: 13%; aspect-ratio: 220 / 560; background: url(/assets/cities/key-2.webp) 0 0 / 100% 100%; transform: rotate(14deg); transform-origin: 50% 0; filter: drop-shadow(2px 4px 3px rgb(40 20 10 / .45)); }
+/* ستارة الضو اللي بتغطي الشاشة آخر ما الزائر يفوت من الباب */
+.veil { position: fixed; inset: 0; z-index: 20; background: var(--color-beige); opacity: 0; pointer-events: none; }
+.enter .gate { z-index: 10; }
+
+/* كلمة سر غلط: الباب مقفول، فبيتهزّ هزّة صغيرة */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rattle { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+  .locked .leaf { animation: rattle .45s .2s ease-in-out; }
+}
+
+:global(body):has(.acc) > footer { margin-top: clamp(50px, 9svh, 96px); }
+
+@media (width < 861px) {
+  .acc { grid-template-columns: minmax(0, 1fr); }
+  .acc:not(.enter) .gate { display: none; }
+  .enter { justify-items: center; gap: 22px; }
+  .enter .paper { width: 100%; padding-block: 30px; }
+  .enter .gate { width: min(72vw, 300px); }
+  .paper { padding-top: 92px; background-size: 150% 100%; }
+  .enter .paper { padding-top: 30px; }
+  .enter .paper::after { display: none; }
+}

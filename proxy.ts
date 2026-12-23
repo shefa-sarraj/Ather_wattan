@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SESSION_COOKIE } from "@/lib/session";
 
 // الروابط القديمة (about.php?id=1&s=food ...) بتنقل دايماً للرابط الجديد، عشان ما تنكسر روابط الناس المحفوظة والمنشورة
 const PAGES: Record<string, (id: string | null, section: string | null) => string> = {
@@ -18,6 +19,12 @@ const PAGES: Record<string, (id: string | null, section: string | null) => strin
 };
 
 export function proxy(request: NextRequest) {
+  // «شارك تراثك» بس للي داخل: الباقي بيروح عالدخول، وبعدها بيرجع هون
+  if (request.nextUrl.pathname === "/share") {
+    if (request.cookies.has(SESSION_COOKIE)) return;
+    return NextResponse.redirect(new URL("/login?next=/share", request.url));
+  }
+
   const page = request.nextUrl.pathname.slice(1, -".php".length);
   const to = PAGES[page];
   if (!to) return;
@@ -27,4 +34,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(to(id, section), request.url), 308);
 }
 
-export const config = { matcher: "/:page.php" };
+export const config = { matcher: ["/:page.php", "/share"] };

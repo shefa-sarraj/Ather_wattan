@@ -100,3 +100,19 @@ export async function getCityBook(id: number): Promise<CityBook | null> {
     next: next[0] ? summary(next[0]) : null,
   };
 }
+
+/** أسماء المدن لقائمة «من أي مدينة؟»: القيمة زي ما هي بقاعدة البيانات، والاسم المعروض منظّف. */
+export async function getCityNames(): Promise<{ value: string; label: string }[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("cities");
+
+  const rows = await sql<{ name: string }[]>`SELECT name FROM cities ORDER BY name`;
+  return rows.map(({ name }) => ({ value: name, label: cleanText(name) }));
+}
+
+/** رقم المدينة من اسمها (زي ما هو بقاعدة البيانات)، أو null. */
+export async function findCityId(name: string): Promise<number | null> {
+  const [row] = await sql<{ id: number }[]>`SELECT id FROM cities WHERE name = ${name}`;
+  return row?.id ?? null;
+}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Tajawal } from "next/font/google";
-import { AccountLink } from "@/components/site/AccountLink";
+import { getUser } from "@/lib/session";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import "./globals.css";
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ar" dir="rtl" className={tajawal.variable}>
       <body>
-        <Header account={<AccountLink />} />
+        <Header user={getUser()} />
         <main id="main">{children}</main>
         <Footer />
       </body>

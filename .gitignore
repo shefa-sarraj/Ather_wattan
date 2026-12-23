@@ -43,3 +43,4 @@ yarn-error.log*
 next-env.d.ts
 .pgdata/
 !.env.example
+public/uploads/

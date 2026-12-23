@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { button } from "@/components/ui/button";
 import { Tassel } from "@/components/ui/Tassel";
+import type { User } from "@/lib/session";
+import { AccountLinks, AccountLinksPlaceholder } from "./AccountLinks";
 import { navLinkClass } from "./nav";
 
 const links = [
@@ -20,8 +22,8 @@ const isCurrent = (pathname: string, href: string) =>
 
 // الهيدر البيج المتدرّج. الشرّابة بتتعلّق تحت الصفحة الحالية، بتلحق الرابط اللي بيمرّ عليه الزائر،
 // وبتنسحب لما ينزل بالصفحة. على الجوال بتتعلّق تحت زر القائمة.
-// account: رابط الدخول أو زر الخروج، بيجي من السيرفر لأنه بيعتمد على الجلسة.
-export function Header({ account }: { account: ReactNode }) {
+// user: الزائر الداخل (من الجلسة عالسيرفر)، لروابط الدخول والخروج.
+export function Header({ user }: { user: Promise<User | null> }) {
   const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
   const brand = useRef<HTMLAnchorElement>(null);
@@ -123,9 +125,9 @@ export function Header({ account }: { account: ReactNode }) {
                 </Link>
               </li>
             ))}
-            <li {...followers}>
-              {account}
-            </li>
+            <Suspense fallback={<AccountLinksPlaceholder />}>
+              <AccountLinks user={user} followers={followers} />
+            </Suspense>
             <li className="mt-4 nav:mt-0">
               <a href="#contact" className={`${button("primary", "small")} flex nav:inline-flex`} {...followers}>
                 تواصل معنا
