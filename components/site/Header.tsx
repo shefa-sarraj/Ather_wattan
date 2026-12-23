@@ -47,6 +47,9 @@ export function Header({ account }: { account: ReactNode }) {
     [hangUnder],
   );
 
+  // علامة إنه الجافاسكربت شغّال: الحركات اللي بتخبّي إشي قبل ما يبين بتشتغل بس معها
+  useEffect(() => document.documentElement.classList.add("js"), []);
+
   // الشرّابة بترجع لمكانها كل ما تتغيّر الصفحة أو حجم الشاشة أو يحمّل الخط
   useEffect(() => {
     hangHome();

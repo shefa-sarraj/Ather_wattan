@@ -60,3 +60,15 @@
     transition: none !important;
   }
 }
+
+/* مقاسات الصفحة المشتركة: الهامش الجانبي، وطول الهيدر، وطول «شاشة كاملة» ناقص الهيدر */
+:root {
+  --pad: clamp(20px, 5.5vw, 96px);
+  --head: 84px;
+}
+@media (width >= 861px) {
+  :root {
+    --head: 96px;
+    --full: max(500px, calc(100svh - var(--head)));
+  }
+}

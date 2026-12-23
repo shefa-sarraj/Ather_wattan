@@ -1,0 +1,50 @@
+/* صورة البداية: الصورة خلفية، والتدرّج بيذوّبها بالبرجندي من جهة الكلام */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: max(720px, calc(100svh - var(--head))); background: var(--color-wine); color: var(--color-beige); font-size: 1.125rem; }
+.photo { position: absolute; z-index: -2; inset-block: 0; left: 0; width: 74%; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.shade { position: absolute; z-index: -1; inset: 0; background:
+  linear-gradient(to bottom, rgb(40 10 17 / .6), rgb(40 10 17 / .22) 60px, transparent 150px),
+  linear-gradient(to top, rgb(64 16 27 / .75), transparent 34%),
+  linear-gradient(to right, transparent 8%, rgb(107 30 46 / .1) 24%, rgb(107 30 46 / .42) 40%, rgb(107 30 46 / .88) 56%, #6b1e2e 72%); }
+.words { flex: 1; display: flex; flex-direction: column; justify-content: center; width: min(46%, 680px); margin-inline-start: var(--pad); padding-block: 20px 70px; }
+.title { font-size: clamp(3.4rem, 7.2vw, 7.4rem); font-weight: 900; line-height: 1.12; }
+.title span { display: block; overflow: hidden; padding-block: .05em .18em; margin-bottom: -.16em; }
+.title i { display: block; font-style: normal; }
+.sub { margin-top: 16px; font-size: clamp(1.6rem, 2.6vw, 2.5rem); font-weight: 700; line-height: 1.4; color: #f0cfc6; }
+.lead { max-width: 44ch; margin: 14px 0 32px; font-size: 1.2rem; line-height: 1.85; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.credit { position: absolute; left: 24px; bottom: 16px; font-size: .95rem; }
+.hero :focus-visible { outline-color: var(--color-beige); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes near { from { transform: scale(1.12); opacity: 0; } 45% { opacity: 1; } to { transform: none; } }
+  @keyframes rise { from { transform: translateY(115%); } to { transform: none; } }
+  @keyframes show { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .photo img { animation: near 3s var(--ease-soft) both; }
+  .title i { animation: rise .9s .55s var(--ease-soft) both; }
+  .title span + span i { animation-delay: .7s; }
+  .sub { animation: show .7s 1.05s var(--ease-soft) both; }
+  .lead { animation: show .7s 1.17s var(--ease-soft) both; }
+  .acts { animation: show .7s 1.29s var(--ease-soft) both; }
+}
+
+@media (width <= 860px) {
+  .photo { width: 100%; height: 68%; inset-block: 0 auto; }
+  .photo img { object-position: 56% 0; }
+  .shade { background: linear-gradient(to bottom, rgb(40 10 17 / .6), rgb(40 10 17 / .22) 50px, transparent 120px), linear-gradient(to top, #6b1e2e 42%, rgb(107 30 46 / .86) 50%, rgb(107 30 46 / .35) 60%, transparent 70%); }
+  .words { flex: none; width: auto; margin: auto var(--pad) 0; padding-block: 0 48px; }
+  .title { font-size: clamp(3.2rem, 16vw, 5.4rem); }
+  .sub { margin-top: 8px; }
+  .lead { margin: 8px 0 22px; font-size: 1.1rem; line-height: 1.75; }
+  .acts a { padding-inline: 22px; }
+  .credit { position: static; padding: 0 var(--pad) 16px; }
+}
+
+/* على اللابتوب السيكشن قد الشاشة بالزبط، والخطوط بتصغر مع الشاشات القصيرة */
+@media (width >= 861px) {
+  .hero { height: var(--full); min-height: 0; }
+  .title { font-size: min(7.2vw, 17svh, 7.4rem); }
+  .sub { margin-top: min(16px, 1.6svh); font-size: min(2.6vw, 5.4svh, 2.5rem); }
+  .lead { margin: min(14px, 1.6svh) 0 min(32px, 3.6svh); font-size: clamp(1.05rem, 2.6svh, 1.25rem); line-height: 1.75; }
+  .words { padding-block: 10px 30px; }
+}

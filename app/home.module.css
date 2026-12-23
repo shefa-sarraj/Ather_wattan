@@ -1,0 +1,7 @@
+/* الرئيسية معرض: على اللابتوب كل سيكشن قد الشاشة، والتمرير بيوقف على بداية كل واحد */
+.home [id] { scroll-margin-top: 0; }
+:global(body):has(.home) > footer { margin-top: clamp(44px, 8svh, 88px); scroll-snap-align: end; }
+:global(html):has(.home) { scroll-padding-top: 84px; }
+@media (width >= 861px) {
+  :global(html):has(.home) { scroll-padding-top: calc(var(--head) - 1px); scroll-snap-type: y proximity; }
+}
