@@ -1,0 +1,58 @@
+/* صفحة المعالم: خريطة قديمة على طاولة خشب، والمجسّمات مربوطة بخيط بأماكنها الحقيقية */
+.page { --thread: #8a1f30; }
+.ttl { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 14px 40px; padding: 34px 20px 26px; }
+.ttl h1 { font-size: clamp(2.5rem, 4.2vw, 5rem); font-weight: 900; line-height: 1.1; }
+.ttl p { margin: 4px 0 0; font-size: clamp(1.1rem, 1.4vw, 1.4rem); line-height: 1.6; }
+.ttl input { width: 100%; min-height: 52px; padding: 6px 16px; border: 2px solid #5b3a22; border-radius: 8px; background: rgb(255 248 230 / .7); color: var(--color-ink); font-size: 1.08rem; font-weight: 500; }
+.ttl input::placeholder { color: #4a4632; opacity: 1; }
+.ttl input:focus-visible { outline: 3px solid var(--thread); outline-offset: 2px; }
+.ttl .none { font-weight: 700; }
+
+.table { position: relative; padding: 14px 10px; background: url(/assets/landmarks/table.webp) 50% 0 / 1600px; }
+.sheet { position: relative; display: grid; max-width: 1560px; margin: 0 auto; padding: 30px 24px 26px; color: var(--color-ink); }
+.sheet::before { content: ""; position: absolute; inset: 0; background: url(/assets/landmarks/sheet-tall.webp) 0 0 / 100% 100%; filter: drop-shadow(0 10px 12px rgb(12 5 2 / .65)); }
+.sheet::after { content: ""; position: absolute; inset: clamp(16px, 1.8vw, 28px); border: 3px double #5b3a22; opacity: .55; pointer-events: none; }
+
+/* الأرض */
+.geo { position: relative; z-index: 1; height: 540px; aspect-ratio: 434 / 1312; margin: 14px auto 18px; overflow: visible; mix-blend-mode: multiply; }
+.geo text { font-weight: 700; fill: #5b3a22; }
+.geo text[data-place] { font-size: 37px; font-weight: 800; fill: var(--color-ink); }
+.threads { display: none; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.threads path { fill: none; stroke: var(--thread); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 2px 1px rgb(60 30 10 / .45)); transition: stroke-width .25s, opacity .25s; }
+.threads path.on { stroke-width: 4; }
+.pin { position: absolute; z-index: 3; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: var(--thread); border: 2px solid #f5e6c8; box-shadow: 0 2px 3px rgb(50 20 10 / .6); transition: scale .3s var(--ease-soft); }
+.pin.on { scale: 1.7; }
+
+/* المجسّمات */
+.sheet ul { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; }
+.sheet li { height: 176px; transition: opacity .3s; }
+.sheet li:last-child { grid-column: 1 / -1; }
+.sheet li.off { opacity: .2; }
+.sheet li a { display: flex; flex-direction: column; height: 100%; color: var(--color-ink); text-align: center; text-decoration: none; outline: 0; }
+.model { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; font-weight: 500; color: #5b3a22; }
+.model::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: -3%; height: 15%; border-radius: 50%; background: rgb(70 38 16 / .5); filter: blur(7px); }
+.model.no::before { display: none; }
+.model img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .45s var(--ease-soft); }
+.sheet li b { margin-top: 5px; font-size: 1.08rem; font-weight: 900; line-height: 1.2; white-space: normal; }
+.sheet li i { font-style: normal; font-weight: 500; font-size: clamp(.92rem, 1.18vw, 1.25rem); line-height: 1.35; color: var(--color-olive); }
+.sheet li a:hover img, .sheet li a:focus-visible img, .sheet li.on img { transform: translateY(-6px) scale(1.09); }
+.sheet li a:hover b, .sheet li a:focus-visible b, .sheet li.on b { color: var(--thread); }
+.sheet li a:focus-visible b { outline: 3px solid var(--thread); outline-offset: 2px; }
+.gap { height: clamp(44px, 8svh, 88px); }
+
+@media (width >= 861px) {
+  .ttl { flex-direction: row; align-items: end; padding: clamp(40px, 7.5svh, 76px) var(--pad) clamp(24px, 4.5svh, 44px); }
+  .ttl > div:last-child { flex: 0 0 min(300px, 100%); }
+  .table { padding: clamp(20px, 2.6vw, 44px) clamp(16px, 3vw, 60px); }
+  .sheet { display: block; aspect-ratio: 1.45; padding: 0; }
+  .sheet::before { background-image: url(/assets/landmarks/sheet.webp); }
+  .geo { position: absolute; z-index: auto; left: 26.5%; top: 4.6%; height: 90.8%; margin: 0; }
+  .geo text[data-place] { display: none; }
+  .threads { display: block; }
+  .pin { width: 15px; height: 15px; margin: -8px; }
+  .sheet ul { position: static; display: block; }
+  .sheet li { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--w); height: var(--h); }
+  .sheet li b { font-size: clamp(1.02rem, 1.75vw, 1.9rem); white-space: nowrap; }
+  .sheet li i { height: 2.7em; margin-inline: -9%; }
+  .sheet li.wide i { margin-inline: -13%; font-size: clamp(.9rem, 1.08vw, 1.2rem); height: 2.95em; }
+}
