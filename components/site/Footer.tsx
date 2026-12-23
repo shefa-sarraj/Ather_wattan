@@ -8,9 +8,17 @@ const links = [
   { href: "/share", label: "شارك تراثك" },
 ];
 
-// طرف القماش البيج بهدبه، فوق الفوتر البرجندي
-const fringe =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M1 0L10 7L19 0M10 0V7M10 8Q7 14 6.4 21M10 8Q8.8 15 8.8 23M10 8Q11.2 15 11.2 23M10 8Q13 14 13.6 21'/%3E%3C/g%3E%3Ccircle cx='10' cy='7.6' r='2.3'/%3E%3C/svg%3E\") 0 0 / 25px 30px repeat-x";
+// حبل بيج متدلّي على طرف الفوتر، ومعلّق فيه شرّابات زي شرّابة الهيدر (نفس الرسمة بحجم أصغر)، وحدة كل 50px
+const cord = [
+  "<svg xmlns='http://www.w3.org/2000/svg' width='50' height='46'>",
+  "<path d='M0 15C11 15 17 3 25 3S39 15 50 15' fill='none' stroke='#f5ede0' stroke-width='2.2' stroke-linecap='round'/>",
+  "<g transform='translate(17.35 3) scale(.45)' fill='none' stroke='#f5ede0' stroke-width='3' stroke-linecap='round'>",
+  "<path d='M17 0V30'/><circle cx='17' cy='35' r='6' fill='#f5ede0' stroke='none'/>",
+  "<path d='M15 41Q6 52 5 82M15.5 41Q10 54 9.5 85M16 41Q13.5 56 13.5 87M17 41V88M18 41Q20.5 56 20.5 87M18.5 41Q24 54 24.5 85M19 41Q28 52 29 82'/>",
+  "<path d='M11.5 45h11' stroke='#d7a646' stroke-width='4'/>",
+  "</g></svg>",
+].join("");
+const fringe = `url("data:image/svg+xml,${encodeURIComponent(cord)}") 0 0 / 50px 46px repeat-x`;
 
 // رابط الفوتر: قطعة بيج بتنسحب من اليمين، والكلمة بتصير بلون النص
 const linkClass = [
@@ -29,8 +37,8 @@ export function Footer() {
     >
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 -top-px h-7.5 bg-beige"
-        style={{ mask: fringe, WebkitMask: fringe }}
+        className="absolute inset-x-0 -top-px h-11.5 drop-shadow-[1px_2px_1.5px_rgb(40_10_17/0.45)]"
+        style={{ background: fringe }}
       />
 
       <Link href="/" className="block">
