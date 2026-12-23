@@ -44,3 +44,9 @@ export async function recordFailedAttempt(email: string, ip: string) {
 export async function clearAttempts(email: string, ip: string) {
   await sql`DELETE FROM login_attempts WHERE email = ${email} AND ip = ${ip}`;
 }
+
+/** صلاحية الحساب من قاعدة البيانات نفسها (مش من الكوكي)، فسحب الصلاحية بيسري فوراً. */
+export async function isAdmin(userId: number): Promise<boolean> {
+  const [row] = await sql<{ role: string }[]>`SELECT role FROM users WHERE id = ${userId}`;
+  return row?.role === "admin";
+}

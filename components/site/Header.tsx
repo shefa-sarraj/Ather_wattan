@@ -57,7 +57,13 @@ export function Header({ user }: { user: Promise<User | null> }) {
     hangHome();
     document.fonts.ready.then(hangHome);
     addEventListener("resize", hangHome);
-    return () => removeEventListener("resize", hangHome);
+    // روابط الحساب بتوصل بعد الهيدر بلحظة، فلما توصل بترجع الشرّابة لمكانها
+    const list = new MutationObserver(hangHome);
+    list.observe(nav.current!, { childList: true, subtree: true });
+    return () => {
+      removeEventListener("resize", hangHome);
+      list.disconnect();
+    };
   }, [hangHome, pathname]);
 
   useEffect(() => {
