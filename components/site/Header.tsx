@@ -20,7 +20,8 @@ const links = [
 const isCurrent = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
-// الهيدر البيج المتدرّج. الشرّابة بتتعلّق تحت الصفحة الحالية، بتلحق الرابط اللي بيمرّ عليه الزائر،
+// الهيدر البيج المتدرّج. بأول الرئيسية بيكون شفاف فوق صورة البداية، كأنه جزء منها، وبيرجع بيج لما الزائر ينزل.
+// الشرّابة بتتعلّق تحت الصفحة الحالية، بتلحق الرابط اللي بيمرّ عليه الزائر،
 // وبتنسحب لما ينزل بالصفحة. على الجوال بتتعلّق تحت زر القائمة.
 // user: الزائر الداخل (من الجلسة عالسيرفر)، لروابط الدخول والخروج.
 export function Header({ user }: { user: Promise<User | null> }) {
@@ -79,11 +80,19 @@ export function Header({ user }: { user: Promise<User | null> }) {
   };
   const followers = { onMouseEnter: follow, onFocus: follow };
 
+  // فوق صورة الرئيسية: شفاف وبألوان فاتحة، لحد ما ينزل الزائر أو يفتح القائمة
+  const overHero = pathname === "/" && !away && !open;
+
   return (
     <header
       ref={header}
-      className="sticky top-0 z-10 bg-linear-to-b from-cream via-[#f8f0e3] to-sand font-sans before:absolute before:inset-x-0 before:bottom-0 before:h-1 before:bg-beige"
+      data-hero={overHero || undefined}
+      className="group/head sticky top-0 z-10 font-sans"
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-linear-to-b from-cream via-[#f8f0e3] to-sand transition-opacity duration-400 after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-beige group-data-hero/head:opacity-0"
+      />
       <a
         href="#main"
         className="absolute start-4 -top-20 z-20 bg-cream px-4 py-2 focus:top-3"
@@ -93,7 +102,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
 
       <div className="grid min-h-21 grid-cols-[auto_1fr] items-center gap-x-5 px-[clamp(20px,5.5vw,96px)] nav:min-h-24 nav:gap-[clamp(18px,2.8vw,44px)]">
         <Link ref={brand} href="/" className="block" {...followers}>
-          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="128px" priority className="w-21 nav:w-32" />
+          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="128px" priority className="w-21 transition-[filter] duration-400 group-data-hero/head:brightness-0 group-data-hero/head:invert-[.95] group-data-hero/head:sepia-[.25] nav:w-32" />
         </Link>
 
         <button
@@ -102,7 +111,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}
-          className={`${button("quiet", "small")} justify-self-end nav:hidden`}
+          className={`${button(overHero ? "lightQuiet" : "quiet", "small")} justify-self-end nav:hidden`}
         >
           {open ? "إغلاق" : "القائمة"}
         </button>
@@ -135,7 +144,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
               <AccountLinks user={user} followers={followers} />
             </Suspense>
             <li className="mt-4 nav:mt-0">
-              <a href="#contact" className={`${button("primary", "small")} flex text-lead! nav:inline-flex`} {...followers}>
+              <a href="#contact" className={`${button(overHero ? "lightQuiet" : "primary", "small")} flex text-lead! nav:inline-flex`} {...followers}>
                 تواصل معنا
               </a>
             </li>

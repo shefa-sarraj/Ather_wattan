@@ -1,9 +1,11 @@
 /* صورة البداية: الصورة خلفية، والتدرّج بيذوّبها بالبرجندي من جهة الكلام */
 .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: max(720px, calc(100svh - var(--head))); background: var(--color-wine); color: var(--color-beige); font-size: var(--text-body); }
+/* الهيدر فوق الصورة: السيكشن بيطلع لتحته وبيبدأ كلامه بعده */
+.hero { margin-top: calc(-1 * var(--head)); padding-top: var(--head); min-height: max(calc(720px + var(--head)), 100svh); }
 .photo { position: absolute; z-index: -2; inset-block: 0; left: 0; width: 74%; overflow: hidden; }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .shade { position: absolute; z-index: -1; inset: 0; background:
-  linear-gradient(to bottom, rgb(40 10 17 / .6), rgb(40 10 17 / .22) 60px, transparent 150px),
+  linear-gradient(to bottom, rgb(40 10 17 / .72), rgb(40 10 17 / .34) 96px, transparent 210px),
   linear-gradient(to top, rgb(64 16 27 / .75), transparent 34%),
   linear-gradient(to right, transparent 8%, rgb(107 30 46 / .1) 24%, rgb(107 30 46 / .42) 40%, rgb(107 30 46 / .88) 56%, #6b1e2e 72%); }
 .words { flex: 1; display: flex; flex-direction: column; justify-content: center; width: min(46%, 680px); margin-inline-start: var(--pad); padding-block: 20px 70px; }
@@ -31,7 +33,7 @@
 @media (width <= 860px) {
   .photo { width: 100%; height: 68%; inset-block: 0 auto; }
   .photo img { object-position: 56% 0; }
-  .shade { background: linear-gradient(to bottom, rgb(40 10 17 / .6), rgb(40 10 17 / .22) 50px, transparent 120px), linear-gradient(to top, #6b1e2e 42%, rgb(107 30 46 / .86) 50%, rgb(107 30 46 / .35) 60%, transparent 70%); }
+  .shade { background: linear-gradient(to bottom, rgb(40 10 17 / .7), rgb(40 10 17 / .3) 84px, transparent 180px), linear-gradient(to top, #6b1e2e 42%, rgb(107 30 46 / .86) 50%, rgb(107 30 46 / .35) 60%, transparent 70%); }
   .words { flex: none; width: auto; margin: auto var(--pad) 0; padding-block: 0 48px; }
   .sub { margin-top: 8px; }
   .lead { margin: 8px 0 22px; font-size: var(--text-body); line-height: 1.75; }
@@ -41,7 +43,7 @@
 
 /* على اللابتوب السيكشن قد الشاشة بالزبط، والخطوط بتصغر مع الشاشات القصيرة */
 @media (width >= 861px) {
-  .hero { height: var(--full); min-height: 0; }
+  .hero { height: calc(var(--full) + var(--head)); min-height: 0; }
   .title { font-size: min(var(--text-display), 17svh); }
   .sub { margin-top: min(16px, 1.6svh); font-size: min(var(--text-h2), 5.4svh); }
   .lead { margin: min(14px, 1.6svh) 0 min(32px, 3.6svh); font-size: clamp(var(--text-small), 2.6svh, var(--text-lead)); line-height: 1.75; }
