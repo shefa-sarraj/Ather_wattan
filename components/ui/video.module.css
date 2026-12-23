@@ -1,0 +1,7 @@
+/* بطاقة فيديو بتفتح يوتيوب، وما بتحمّل منه إشي قبل الضغط غير الصورة */
+.video { display: block; color: var(--color-ink); text-decoration: none; }
+.video > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; font-weight: 600; }
+.label svg { width: 40px; flex: none; padding: 10px; border-radius: 50%; background: #a31515; fill: #fff; }
+.label small { font-size: .94rem; font-weight: 400; color: var(--color-olive); }
+.video:hover .label { color: #a31515; }

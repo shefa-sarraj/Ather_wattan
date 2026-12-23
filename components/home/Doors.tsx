@@ -7,12 +7,12 @@ import { button } from "@/components/ui/button";
 import styles from "./doors.module.css";
 
 const doors = [
-  { name: "التطريز", href: "/cities/1?s=heritage", photo: "tatreez", alt: "تطريز ملوّن على قماش كتان" },
-  { name: "الحرف", href: "/cities/4?s=heritage", photo: "craft", alt: "حرفي ينحت خشب الزيتون في مشغله" },
-  { name: "الزي", href: "/cities/1?s=heritage", photo: "dress", alt: "أثواب فلسطينية مطرزة معروضة في قاعة" },
-  { name: "المطبخ", href: "/cities/1?s=food", photo: "food", alt: "كعك بالسمسم أمام فرن حجري" },
-  { name: "الدبكة", href: "/cities/1?s=heritage", photo: "dabka", alt: "نساء بالثوب المطرز يصفقن في ساحة حجرية" },
-  { name: "الموسيقى", href: "/cities/1?s=heritage", photo: "oud", alt: "عود وناي ودربكة على بساط منسوج" },
+  { name: "التطريز", href: "/cities/1/heritage", photo: "tatreez", alt: "تطريز ملوّن على قماش كتان" },
+  { name: "الحرف", href: "/cities/4/heritage", photo: "craft", alt: "حرفي ينحت خشب الزيتون في مشغله" },
+  { name: "الزي", href: "/cities/1/heritage", photo: "dress", alt: "أثواب فلسطينية مطرزة معروضة في قاعة" },
+  { name: "المطبخ", href: "/cities/1/food", photo: "food", alt: "كعك بالسمسم أمام فرن حجري" },
+  { name: "الدبكة", href: "/cities/1/heritage", photo: "dabka", alt: "نساء بالثوب المطرز يصفقن في ساحة حجرية" },
+  { name: "الموسيقى", href: "/cities/1/heritage", photo: "oud", alt: "عود وناي ودربكة على بساط منسوج" },
 ];
 
 // الباب بيفتح مع الماوس أو التاب، وعلى الجوال لما يوصل لنص الشاشة
