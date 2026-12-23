@@ -144,7 +144,7 @@ export function LandmarkTable({ items, map }: { items: TableItem[]; map: ReactNo
                   <Link href={`/landmarks/${item.slug}`}>
                     <span data-model className={`${styles.model} ${item.model ? "" : styles.no}`}>
                       {item.model ? (
-                        <Image src={item.model} alt="" fill sizes="(width <= 860px) 45vw, 20vw" onLoad={draw} />
+                        <Image src={item.model} alt="" fill unoptimized onLoad={draw} />
                       ) : (
                         "المجسّم قيد الإضافة"
                       )}

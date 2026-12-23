@@ -3,20 +3,25 @@ import { cacheLife, cacheTag } from "next/cache";
 import { sql } from "./db";
 import { imageSrc } from "./images";
 
-// المعالم اللي إلها مجسّم بلا خلفية بـ public/assets/landmarks/<slug>.webp.
+// المعالم اللي إلها مجسّم بلا خلفية بـ public/assets/landmarks/<slug>.webp، مع مقاسه (عرض × طول).
 // المعلم بلا مجسّم ما بيظهر بين «معالم أخرى».
-const MODELS = new Set([
-  "dome-of-the-rock",
-  "holy-sepulchre",
-  "ibrahimi-mosque",
-  "nablus-old-city",
-  "nativity-church",
-  "old-jaffa",
-  "omari-mosque",
-  "tell-es-sultan",
-]);
+const MODELS: Record<string, [number, number]> = {
+  "dome-of-the-rock": [452, 320],
+  "holy-sepulchre": [411, 245],
+  "ibrahimi-mosque": [415, 195],
+  "nablus-old-city": [429, 222],
+  "nativity-church": [422, 203],
+  "old-jaffa": [492, 334],
+  "omari-mosque": [490, 331],
+  "tell-es-sultan": [501, 278],
+};
 
-export const modelSrc = (slug: string) => (MODELS.has(slug) ? `/assets/landmarks/${slug}.webp` : null);
+export type Model = { src: string; width: number; height: number };
+
+export function modelOf(slug: string): Model | null {
+  const size = MODELS[slug];
+  return size ? { src: `/assets/landmarks/${slug}.webp`, width: size[0], height: size[1] } : null;
+}
 
 export type LandmarkSummary = { slug: string; name: string; place: string; kind: string; summary: string };
 
@@ -24,10 +29,10 @@ export type Landmark = LandmarkSummary & {
   cityId: number | null;
   /** النص الطويل: كل سطر فقرة، ## عنوان، - عنصر قائمة. أول ## بيفصل المقدمة عن الباقي. */
   body: string;
-  model: string | null;
+  model: Model | null;
   videoUrl: string | null;
   photos: { src: string; alt: string }[];
-  others: { slug: string; name: string; model: string }[];
+  others: { slug: string; name: string; model: Model }[];
 };
 
 /** كل المعالم، للخريطة القديمة. */
@@ -65,7 +70,7 @@ export async function getLandmark(slug: string): Promise<Landmark | null> {
     summary: row.summary,
     cityId: row.cityId,
     body: row.body,
-    model: modelSrc(slug),
+    model: modelOf(slug),
     videoUrl: row.videoLink?.trim() || null,
     photos: photos.flatMap(({ path, alt }) => {
       const src = imageSrc(path);
@@ -73,7 +78,7 @@ export async function getLandmark(slug: string): Promise<Landmark | null> {
     }),
     others: others
       .flatMap((other) => {
-        const model = modelSrc(other.slug);
+        const model = modelOf(other.slug);
         return model ? [{ ...other, model }] : [];
       })
       .slice(0, 3),

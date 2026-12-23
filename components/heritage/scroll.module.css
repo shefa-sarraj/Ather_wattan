@@ -1,0 +1,62 @@
+/* صفحة المعلم: مخطوطة بين عصايتين خشب، بتنفتح أول ما تفتح الصفحة */
+.scroll { --wine: #5e1826; width: calc(100% - 52px); margin: clamp(90px, 13svh, 118px) auto 0; }
+.rod { position: relative; z-index: 2; height: 30px; margin: 0 -18px; border-radius: 19px; background: linear-gradient(rgb(255 230 190 / .28), transparent 34%, rgb(0 0 0 / .6)), url(/assets/landmarks/table.webp) 0 40% / 900px; box-shadow: 0 8px 10px rgb(60 36 20 / .4); }
+.rod::before, .rod::after { content: ""; position: absolute; top: -6px; right: -6px; width: 18px; height: 42px; border-radius: 13px; background: linear-gradient(rgb(255 230 190 / .3), transparent 34%, rgb(0 0 0 / .65)), url(/assets/landmarks/table.webp) 0 70% / 600px; }
+.rod::after { right: auto; left: -6px; }
+.unroll { display: grid; grid-template-rows: 1fr; margin: -14px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes unroll { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+  .unroll { animation: unroll 1.7s .15s cubic-bezier(.45, .05, .2, 1) backwards; }
+}
+.parchment { min-height: 0; overflow: hidden; background: url(/assets/landmarks/scroll.webp) 50% 0 / 100% auto repeat-y; }
+.parchment article { padding: 50px 30px; }
+.model { display: block; width: min(86%, 480px); height: auto; margin: 0 auto 22px; filter: drop-shadow(0 12px 9px rgb(60 36 20 / .42)); }
+.scroll h1 { font-size: clamp(2.6rem, 4.4vw, 4.8rem); font-weight: 900; line-height: 1.1; text-align: center; color: var(--wine); }
+.scroll .sum { margin: .4em 0 1.2em; font-size: clamp(1.2rem, 1.5vw, 1.55rem); font-weight: 700; line-height: 1.5; text-align: center; }
+.scroll h2 { margin: 1.1em 0 .25em; font-size: clamp(1.4rem, 1.9vw, 2rem); font-weight: 900; line-height: 1.3; color: var(--wine); }
+.scroll p, .scroll li { font-size: clamp(1.08rem, 1.2vw, 1.25rem); line-height: 1.8; color: var(--color-ink); }
+.scroll p { margin: 0 0 .6em; }
+.scroll ul { margin: 0 0 .8em; padding: 0 1.2em 0 0; list-style: disc; }
+.scroll p a { color: var(--wine); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.scroll p a:hover { text-decoration-thickness: 2px; }
+.scroll .where { margin-top: 1.4em; font-weight: 700; }
+.scroll .video { display: block; width: min(100%, 420px); margin: 1.4em auto 0; color: var(--color-ink); }
+
+/* صور مطبوعة على الورق */
+.prints { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 26px -12px; }
+.prints a { display: block; width: calc(50% - 8px); aspect-ratio: 1.2; padding: 8px; background: #fbf6e9; box-shadow: 0 3px 7px rgb(40 20 10 / .45); transform: rotate(-1.4deg); transition: transform .35s var(--ease-soft); }
+.prints a:nth-child(even) { transform: rotate(1.4deg); }
+.prints:has(:nth-child(4)) a { width: calc(50% - 10px); max-width: 330px; }
+.prints a:only-child { width: min(100%, 480px); aspect-ratio: 1.5; }
+.prints img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.prints a:hover, .prints a:focus-visible { z-index: 1; transform: scale(1.05); }
+.prints a:focus-visible { outline: 3px solid var(--color-ink); }
+
+/* تكبير الصورة */
+.lightbox { max-width: 94vw; max-height: 94vh; margin: auto; padding: 0; border: 0; background: #fff; color: var(--color-ink); overscroll-behavior: contain; }
+.lightbox::backdrop { background: rgb(14 36 12 / .9); }
+.lightbox img { width: auto; max-height: 80vh; margin-inline: auto; }
+.lightbox div { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 12px 16px; }
+
+/* معالم أخرى */
+.more { padding: clamp(50px, 9svh, 90px) clamp(14px, 5.5vw, 96px) 0; text-align: center; }
+.more h2 { font-size: clamp(1.8rem, 2.8vw, 3rem); font-weight: 900; line-height: 1.08; }
+.more ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 4vw, 70px); margin: 24px 0 30px; }
+.more li { display: grid; }
+.more li a { display: flex; flex-direction: column; justify-content: flex-end; color: var(--color-ink); text-decoration: none; }
+.more img { display: block; width: 100%; height: clamp(90px, 17vw, 210px); object-fit: contain; object-position: 50% 100%; transition: transform .4s var(--ease-soft); }
+.more li a:hover img { transform: translateY(-8px); }
+.more b { display: block; min-height: 2.5em; margin-top: 12px; font-size: clamp(1.05rem, 1.6vw, 1.6rem); font-weight: 900; line-height: 1.25; }
+.more li a:hover b { color: var(--color-olive); }
+.more li a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+:global(body):has(.scroll) > footer { margin-top: clamp(50px, 9svh, 96px); }
+
+@media (width >= 861px) {
+  .scroll { width: min(100% - 120px, 1000px); }
+  .rod { height: 38px; margin: 0 -42px; }
+  .rod::before, .rod::after { top: -7px; right: -10px; width: 26px; height: 52px; }
+  .rod::after { right: auto; left: -10px; }
+  .parchment article { padding: clamp(50px, 8svh, 80px) clamp(26px, 9vw, 130px); }
+  .prints { margin-inline: -40px; }
+  .prints a { width: clamp(150px, 18vw, 215px); }
+}
