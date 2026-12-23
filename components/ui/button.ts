@@ -14,7 +14,7 @@ export type ButtonSize = "normal" | "small" | "wide";
 
 const base = [
   "relative isolate inline-flex items-center justify-center gap-3 overflow-hidden",
-  "rounded-[10px] border-0 text-center text-lg leading-[1.4] font-bold no-underline cursor-pointer",
+  "rounded-[10px] border-0 text-center text-body leading-[1.4] font-bold no-underline cursor-pointer",
   "bg-(image:--bg) bg-(--bg-color) text-(--fg) shadow-[inset_0_0_0_1.5px_var(--edge)]",
   "transition-[transform,color] duration-300 ease-soft",
   // التعبئة اللي بتدخل من اليمين

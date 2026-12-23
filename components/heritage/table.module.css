@@ -1,9 +1,9 @@
 /* صفحة المعالم: خريطة قديمة على طاولة خشب، والمجسّمات مربوطة بخيط بأماكنها الحقيقية */
 .page { --thread: #8a1f30; }
 .ttl { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 14px 40px; padding: 34px 20px 26px; }
-.ttl h1 { font-size: clamp(2.5rem, 4.2vw, 5rem); font-weight: 900; line-height: 1.1; }
-.ttl p { margin: 4px 0 0; font-size: clamp(1.1rem, 1.4vw, 1.4rem); line-height: 1.6; }
-.ttl input { width: 100%; min-height: 52px; padding: 6px 16px; border: 2px solid #5b3a22; border-radius: 8px; background: rgb(255 248 230 / .7); color: var(--color-ink); font-size: 1.08rem; font-weight: 500; }
+.ttl h1 { font-size: var(--text-h1); font-weight: 900; line-height: 1.1; }
+.ttl p { margin: 4px 0 0; font-size: var(--text-lead); line-height: 1.6; }
+.ttl input { width: 100%; min-height: 52px; padding: 6px 16px; border: 2px solid #5b3a22; border-radius: 8px; background: rgb(255 248 230 / .7); color: var(--color-ink); font-size: var(--text-body); font-weight: 500; }
 .ttl input::placeholder { color: #4a4632; opacity: 1; }
 .ttl input:focus-visible { outline: 3px solid var(--thread); outline-offset: 2px; }
 .ttl .none { font-weight: 700; }

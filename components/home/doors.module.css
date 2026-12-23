@@ -1,14 +1,14 @@
 /* أبواب التراث: ستة أبواب خشب بقوس حجر واقفة على أرضية. الباب بيفتح على صورة بابه */
-.doors { --floor: auto; position: relative; isolation: isolate; display: flex; flex-direction: column; padding: 20px var(--pad) 80px; background: var(--color-beige); color: var(--color-ink); font-size: 1.125rem; }
+.doors { --floor: auto; position: relative; isolation: isolate; display: flex; flex-direction: column; padding: 20px var(--pad) 80px; background: var(--color-beige); color: var(--color-ink); font-size: var(--text-body); }
 .doors::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: var(--floor); background: #e6d4b5; }
 .hd { display: block; }
-.hd h2 { font-size: clamp(2.6rem, 11vw, 4rem); font-weight: 900; line-height: 1.15; }
-.hd small { font-size: .95rem; color: var(--color-olive); }
+.hd h2 { font-size: var(--text-h1); font-weight: 900; line-height: 1.15; }
+.hd small { font-size: var(--text-note); color: var(--color-olive); }
 .six { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 16px; margin-top: 20px; }
 .six a { text-decoration: none; }
 .six a:focus-visible { outline-color: var(--color-wine); outline-offset: 4px; }
-.six h3 { display: flex; align-items: center; justify-content: center; margin-top: 12px; font-size: clamp(1.3rem, 1.8vw, 1.8rem); font-weight: 800; }
-.label { font-size: clamp(1.15rem, 1.5vw, 1.5rem); }
+.six h3 { display: flex; align-items: center; justify-content: center; margin-top: 12px; font-size: var(--text-h3); font-weight: 800; }
+.label { font-size: var(--text-lead); }
 .gate { position: relative; display: block; aspect-ratio: 1160 / 1770; background: url(/assets/home/tall-arch.webp) 0 0 / 100% 100%; }
 .hole { position: absolute; left: 11.1%; right: 11.1%; top: 7.3%; bottom: 0; overflow: hidden; border-radius: 999px 999px 0 0; perspective: 900px; background: #140c08; }
 .hole img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 1.8s var(--ease-soft); }
@@ -25,7 +25,7 @@
   .doors { --floor: clamp(88px, 16svh, 170px); height: var(--full); padding: 0 var(--pad); }
   .doors::after { display: block; }
   .hd { display: flex; flex: 1; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: clamp(18px, 3.4svh, 34px); }
-  .hd h2 { font-size: min(4.6vw, 9.5svh, 5.8rem); line-height: 1.1; }
+  .hd h2 { font-size: min(var(--text-h1), 9.5svh); line-height: 1.1; }
   .six { justify-content: space-between; gap: clamp(14px, 1.5vw, 30px); grid-template-columns: repeat(6, minmax(0, calc((var(--full) - var(--floor) - 17svh) * .58))); margin-top: 0; }
   .six h3 { height: var(--floor); margin-top: 0; }
   .gate { aspect-ratio: 1160 / 2000; }

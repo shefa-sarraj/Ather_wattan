@@ -93,7 +93,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
 
       <div className="grid min-h-21 grid-cols-[auto_1fr] items-center gap-x-5 px-[clamp(20px,5.5vw,96px)] nav:min-h-24 nav:gap-[clamp(18px,2.8vw,44px)]">
         <Link ref={brand} href="/" className="block" {...followers}>
-          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="104px" priority className="w-21 nav:w-26" />
+          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="128px" priority className="w-21 nav:w-32" />
         </Link>
 
         <button
@@ -135,7 +135,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
               <AccountLinks user={user} followers={followers} />
             </Suspense>
             <li className="mt-4 nav:mt-0">
-              <a href="#contact" className={`${button("primary", "small")} flex nav:inline-flex`} {...followers}>
+              <a href="#contact" className={`${button("primary", "small")} flex text-lead! nav:inline-flex`} {...followers}>
                 تواصل معنا
               </a>
             </li>

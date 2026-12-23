@@ -2,13 +2,13 @@
 .page { --board: clamp(196px, 34svh, 330px); }
 .seen { --h: 380px; padding: 30px 12px 0; }
 .over { position: relative; padding: 0 8px; text-align: center; }
-.over h1 { color: var(--color-wine); font-size: clamp(1.3rem, 1.7vw, 2rem); font-weight: 700; line-height: 1.3; }
+.over h1 { color: var(--color-wine); font-size: var(--text-h3); font-weight: 800; line-height: 1.3; }
 .name { transition: opacity .25s; }
 .shut .name { opacity: 0; }
 .name strong { display: block; font-size: clamp(3.2rem, min(5.2vw, 11svh), 6rem); font-weight: 900; line-height: 1.1; white-space: nowrap; }
-.name span { display: block; font-size: clamp(1.1rem, 2.7svh, 1.5rem); font-weight: 500; line-height: 1.4; }
+.name span { display: block; font-size: clamp(var(--text-body), 2.7svh, var(--text-lead)); font-weight: 500; line-height: 1.4; }
 .find { width: 100%; margin-top: 12px; }
-.find input { width: 100%; min-height: 52px; padding: 8px 18px; border: 2px solid #5b3a22; border-radius: 10px; background: #fff8e6; color: var(--color-ink); font-size: 1.1rem; font-weight: 500; }
+.find input { width: 100%; min-height: 52px; padding: 8px 18px; border: 2px solid #5b3a22; border-radius: 10px; background: #fff8e6; color: var(--color-ink); font-size: var(--text-body); font-weight: 500; }
 .find input:focus-visible { outline: 3px solid var(--color-wine); outline-offset: 2px; }
 
 /* البوابة: الصورة والدرفتين جوّا فتحة القوس، والحجر فوقهم */
@@ -21,7 +21,7 @@
 .left { left: 5.9%; background-image: url(/assets/cities/gate-left.webp); transform: rotateY(84deg); transform-origin: 0 50%; }
 .shut .leaf { filter: none; transform: none; transition-duration: .38s; transition-timing-function: ease-in; }
 .none { padding: 14px var(--pad) 0; color: var(--color-wine); font-weight: 700; }
-.note { display: block; padding: 14px var(--pad) 0; color: var(--color-olive); font-size: .95rem; }
+.note { display: block; padding: 14px var(--pad) 0; color: var(--color-olive); font-size: var(--text-note); }
 
 /* اللوح: مسمار ومفتاح وورقة اسم لكل مدينة */
 .board { --b: round(clamp(13px, 1.2vw, 22px), 1px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 176px; gap: 8px 0; margin: 18px 12px 0; padding: 4px 4px 8px; border: var(--b) solid #4b2e1c; border-image: url(/assets/home/frame.webp) 90 stretch; background: url(/assets/cities/plank.webp) 0 0 / 1100px padding-box, #4b2e1c; filter: drop-shadow(0 6px 7px rgb(60 36 20 / .34)); }

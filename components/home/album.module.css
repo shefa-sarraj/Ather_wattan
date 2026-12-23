@@ -1,14 +1,14 @@
 /* كتاب المدن: book.webp الغلاف وطبقات الورق، والصفحتين صور لحالهم عشان ينقلبوا */
-.album { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2.4svh, 28px); overflow: hidden; margin-top: clamp(64px, 13svh, 130px); padding: 20px var(--pad) 56px; background: var(--color-beige); color: var(--color-ink); font-size: 1.125rem; }
-.album h2 { font-size: clamp(1.9rem, min(3.3vw, 6.6svh), 3.6rem); font-weight: 900; line-height: 1.2; text-align: center; }
-.note { position: absolute; left: var(--pad); bottom: 8px; font-size: .85rem; color: var(--color-olive); }
+.album { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2.4svh, 28px); overflow: hidden; margin-top: clamp(64px, 13svh, 130px); padding: 20px var(--pad) 56px; background: var(--color-beige); color: var(--color-ink); font-size: var(--text-body); }
+.album h2 { font-size: min(var(--text-h1), 7svh); font-weight: 900; line-height: 1.2; text-align: center; }
+.note { position: absolute; left: var(--pad); bottom: 8px; font-size: var(--text-note); color: var(--color-olive); }
 
 .book { position: relative; display: flex; flex-direction: column-reverse; width: 100%; padding: 14px; border-radius: 12px; background: url(/assets/home/leather.webp) 0 0 / 260px; container-type: inline-size; perspective: 2400px; filter: drop-shadow(0 16px 18px rgb(50 28 14 / .34)); }
 .leaf { position: relative; display: flex; width: 100%; }
 .text { flex-direction: column; justify-content: center; align-items: flex-start; padding: 10px 26px 34px; background: url(/assets/home/page-right.webp) 0 100% / 100% 200%; }
 .picture { align-items: center; justify-content: center; padding: 26px 26px 14px; background: url(/assets/home/page-right.webp) 0 0 / 100% 200%; cursor: pointer; }
 .text b { font-size: 3rem; font-weight: 900; line-height: 1.15; color: #5e1826; white-space: nowrap; mix-blend-mode: multiply; }
-.text p { margin: 4px 0 clamp(14px, 3.2svh, 32px); font-size: clamp(1.1rem, 2.7svh, 1.5rem); font-weight: 500; line-height: 1.55; color: var(--color-ink); }
+.text p { margin: 4px 0 clamp(14px, 3.2svh, 32px); font-size: clamp(var(--text-small), 2.7svh, var(--text-lead)); font-weight: 500; line-height: 1.55; color: var(--color-ink); }
 .acts { display: flex; flex-wrap: nowrap; gap: clamp(8px, .8vw, 12px); }
 .acts > * { flex: none; white-space: nowrap; }
 .step { width: 54px; padding: 0; }
@@ -44,5 +44,5 @@
 @media (861px <= width <= 1180px) {
   .step { width: 48px; }
   .acts { gap: 8px; }
-  .acts > a { padding-inline: 14px; font-size: 1rem; }
+  .acts > a { padding-inline: 14px; font-size: var(--text-small); }
 }

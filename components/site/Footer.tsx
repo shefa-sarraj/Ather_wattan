@@ -14,7 +14,7 @@ const fringe =
 
 // رابط الفوتر: قطعة بيج بتنسحب من اليمين، والكلمة بتصير بلون النص
 const linkClass = [
-  "relative isolate inline-flex min-h-11 items-center justify-center rounded-md px-4 py-1 text-[1.2rem] font-bold text-beige no-underline",
+  "relative isolate inline-flex min-h-11 items-center justify-center rounded-md px-4 py-1 text-body font-bold text-beige no-underline",
   "transition-[color,transform] duration-[250ms,350ms] ease-soft active:scale-96",
   "before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:rounded-[inherit] before:bg-beige before:transition-transform before:duration-350 before:ease-soft before:content-['']",
   "hover:-translate-y-[3px] hover:text-ink hover:before:origin-right hover:before:scale-x-100",
@@ -25,7 +25,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative grid grid-cols-1 justify-items-center gap-4.5 border-t-12 border-beige bg-wine px-[clamp(20px,5.5vw,96px)] pt-[clamp(56px,9vh,84px)] pb-6.5 text-center text-[1.05rem] leading-[1.6] text-beige nav:grid-cols-[auto_1fr_auto] nav:items-center nav:justify-items-stretch nav:gap-x-[clamp(24px,5vw,90px)] nav:gap-y-6.5 nav:text-start"
+      className="relative grid grid-cols-1 justify-items-center gap-4.5 border-t-12 border-beige bg-wine px-[clamp(20px,5.5vw,96px)] pt-[clamp(56px,9vh,84px)] pb-6.5 text-center text-body leading-[1.6] text-beige nav:grid-cols-[auto_1fr_auto] nav:items-center nav:justify-items-stretch nav:gap-x-[clamp(24px,5vw,90px)] nav:gap-y-6.5 nav:text-start"
     >
       <span
         aria-hidden="true"
@@ -54,10 +54,10 @@ export function Footer() {
 
       <p>
         تواصل معنا على إنستغرام وفيسبوك
-        <bdi className="block text-2xl leading-[1.4] font-extrabold">athar-waten</bdi>
+        <bdi className="block text-h3 leading-[1.4] font-extrabold">athar-waten</bdi>
       </p>
 
-      <small className="col-span-full text-center text-[0.95rem] text-rose">
+      <small className="col-span-full text-center text-note text-rose">
         بعض صور الموقع توضيحية ومولّدة بالذكاء الاصطناعي. © 2026 أثر وطن
       </small>
     </footer>

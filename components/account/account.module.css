@@ -4,14 +4,14 @@
 .paper { position: relative; padding: clamp(40px, 5vw, 64px) clamp(28px, 4.5vw, 60px) clamp(44px, 5vw, 64px); background: url(/assets/home/page-left.webp) 0 0 / 114% 100%; filter: drop-shadow(0 10px 12px rgb(60 36 20 / .3)); }
 .paper::after { content: ""; position: absolute; top: 20px; left: 22px; width: clamp(62px, 6vw, 86px); aspect-ratio: 1; background: url(/assets/share/wax.webp) 0 0 / contain no-repeat; pointer-events: none; }
 .paper, .paper form { display: grid; gap: 18px; }
-.paper h1 { font-size: clamp(2.3rem, 3.6vw, 3.6rem); font-weight: 900; line-height: 1.1; }
-.paper .swap { font-size: 1.1rem; }
+.paper h1 { font-size: var(--text-h2); font-weight: 900; line-height: 1.1; }
+.paper .swap { font-size: var(--text-body); }
 .paper .swap a { color: #5e1826; font-weight: 800; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .paper .swap a:hover { text-decoration-thickness: 2px; }
-.paper label { display: block; margin-bottom: 4px; font-size: 1.15rem; font-weight: 800; color: #5e1826; }
-.paper input { width: 100%; max-width: 100%; min-height: 50px; padding: 8px 4px; border: 0; border-bottom: 2px solid var(--brown); border-radius: 0; background: transparent; color: var(--color-ink); font-size: 1.2rem; font-weight: 500; line-height: 1.6; text-align: right; }
+.paper label { display: block; margin-bottom: 4px; font-size: var(--text-body); font-weight: 800; color: #5e1826; }
+.paper input { width: 100%; max-width: 100%; min-height: 50px; padding: 8px 4px; border: 0; border-bottom: 2px solid var(--brown); border-radius: 0; background: transparent; color: var(--color-ink); font-size: var(--text-body); font-weight: 500; line-height: 1.6; text-align: right; }
 .paper input:focus { outline: 0; border-color: var(--color-olive); box-shadow: 0 2px 0 var(--color-olive); }
-.paper .hint { margin-top: 4px; font-size: .98rem; line-height: 1.7; color: #5b3a22; }
+.paper .hint { margin-top: 4px; font-size: var(--text-small); line-height: 1.7; color: #5b3a22; }
 .paper .send { justify-self: start; min-width: 180px; margin-top: 6px; }
 
 /* الباب: راس القوس صورة، والعمودين بيتكرروا حسب الطول، فالحجر ما بينمط */
