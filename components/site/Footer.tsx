@@ -35,7 +35,7 @@ export function Footer() {
 
       <Link href="/" className="block">
         <Image
-          src="/images/logo.png"
+          src="/images/logos.png"
           alt="أثر وطن"
           width={589}
           height={424}

@@ -82,7 +82,7 @@ export function Header({ account }: { account: ReactNode }) {
 
       <div className="grid min-h-21 grid-cols-[auto_1fr] items-center gap-x-5 px-[clamp(20px,5.5vw,96px)] nav:min-h-24 nav:gap-[clamp(18px,2.8vw,44px)]">
         <Link ref={brand} href="/" className="block" {...followers}>
-          <Image src="/images/logo.png" alt="أثر وطن" width={589} height={424} priority className="w-21 nav:w-26" />
+          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} priority className="w-21 nav:w-26" />
         </Link>
 
         <button
