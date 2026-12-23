@@ -11,7 +11,9 @@ declare global {
 function connect() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL مش معرّف. حطيه بملف .env.local");
-  return postgres(url, { max: 5, idle_timeout: 20, transform: postgres.camel });
+  // على الاستضافة في نسخ كتير من الموقع شغّالة مع بعض، وAiven المجاني بيسمح باتصالات قليلة
+  const max = process.env.VERCEL ? 2 : 5;
+  return postgres(url, { max, idle_timeout: 20, transform: postgres.camel });
 }
 
 // اتصال واحد بيضل عايش، حتى لما يتحدّث الكود أثناء التطوير
