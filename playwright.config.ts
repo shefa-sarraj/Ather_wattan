@@ -1,0 +1,25 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// الفحص التلقائي: بيبني الموقع ويشغّله زي ما رح يشتغل عالاستضافة، وبيفحصه بكروم على لابتوب وعلى جوال.
+// التشغيل: npm test  (لازم قاعدة البيانات المحلية تكون شغّالة، شوفي .env.example)
+process.loadEnvFile(".env.local");
+
+const PORT = 3200;
+
+export default defineConfig({
+  testDir: "e2e",
+  timeout: 60_000,
+  fullyParallel: true,
+  reporter: [["list"]],
+  use: { baseURL: `http://localhost:${PORT}`, channel: "chrome", locale: "ar" },
+  projects: [
+    { name: "laptop", use: { viewport: { width: 1440, height: 900 } } },
+    { name: "phone", use: { ...devices["Pixel 7"], channel: "chrome" }, testIgnore: /account/ },
+  ],
+  webServer: {
+    command: `npm run build && npm run start -- --port ${PORT}`,
+    url: `http://localhost:${PORT}`,
+    timeout: 240_000,
+    reuseExistingServer: false,
+  },
+});

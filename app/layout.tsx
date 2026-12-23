@@ -5,6 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import "./globals.css";
 
+// اللاتيني لازم كمان: الفراغات والأرقام والأقواس بالنص العربي منه
 const tajawal = Tajawal({
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "700", "800", "900"],

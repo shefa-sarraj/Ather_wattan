@@ -44,3 +44,7 @@ next-env.d.ts
 .pgdata/
 !.env.example
 public/uploads/
+
+# الفحص التلقائي
+/test-results/
+/playwright-report/

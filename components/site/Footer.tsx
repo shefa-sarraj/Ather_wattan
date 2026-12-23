@@ -39,6 +39,7 @@ export function Footer() {
           alt="أثر وطن"
           width={589}
           height={424}
+          sizes="170px"
           className="w-[clamp(120px,11vw,170px)] brightness-0 invert"
         />
       </Link>
