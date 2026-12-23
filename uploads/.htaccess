@@ -1,8 +1,0 @@
-Options -Indexes
-# الصور فقط، ولا شيء آخر
-<FilesMatch "^">
-    Require all denied
-</FilesMatch>
-<FilesMatch "^[a-f0-9]{32}\.(jpg|png|webp)$">
-    Require all granted
-</FilesMatch>

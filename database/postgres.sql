@@ -1,4 +1,4 @@
--- جداول أثر وطن على PostgreSQL (Render + Aiven أو Neon). بيتشغّل من tools/to-postgres.php
+-- جداول أثر وطن على PostgreSQL. بعدها: database/content.sql (المدن والمعالم، بلا حسابات)
 CREATE TABLE IF NOT EXISTS cities (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,

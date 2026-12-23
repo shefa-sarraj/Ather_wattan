@@ -12,10 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // الموقع القديم (PHP) لحد ما نخلص التحويل
-    "assets/**",
-    "tools/**",
     "docs/**",
+    "test-results/**",
   ]),
 ]);
 
