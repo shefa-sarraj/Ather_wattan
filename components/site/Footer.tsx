@@ -8,7 +8,7 @@ const links = [
   { href: "/share", label: "شارك تراثك" },
 ];
 
-// الفوتر بنفس ثوب الهيدر: برجندي متدرّج ونص بيج. التدرّج مقلوب، فالطرف الأغمق لفوق.
+// الفوتر بنفس ثوب الهيدر: برجندي فاتح كثير، نص أخضر غامق، والشعار برجندي. التدرّج مقلوب، فالطرف الأغمق لفوق.
 // فوقه قماشة بيج عريضة بتغطي أعلاه، طرفها متموّج ومدرزة بخيط دهبي، ومن كل موجة بتتدلّى شرّابة زي شرّابة الهيدر.
 // القطعة 50px بتتكرّر على العرض كله.
 const cord = [
@@ -23,24 +23,24 @@ const cord = [
 ].join("");
 const fringe = `url("data:image/svg+xml,${encodeURIComponent(cord)}") 0 0 / 50px 76px repeat-x`;
 
-// رابط الفوتر: قطعة بيج بتنسحب من اليمين، والكلمة بتصير بلون النص
+// رابط الفوتر: قطعة برجندي بتنسحب من اليمين، والكلمة بتصير بيج
 const linkClass = [
-  "relative isolate inline-flex min-h-11 items-center justify-center rounded-md px-4 py-1 text-body font-bold text-beige no-underline",
+  "relative isolate inline-flex min-h-11 items-center justify-center rounded-md px-4 py-1 text-body font-bold text-leaf no-underline",
   "transition-[color,transform] duration-[250ms,350ms] ease-soft active:scale-96",
-  "before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:rounded-[inherit] before:bg-beige before:transition-transform before:duration-350 before:ease-soft before:content-['']",
-  "hover:-translate-y-[3px] hover:text-ink hover:before:origin-right hover:before:scale-x-100",
-  "focus-visible:text-ink focus-visible:outline-beige focus-visible:before:origin-right focus-visible:before:scale-x-100",
+  "before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:rounded-[inherit] before:bg-wine before:transition-transform before:duration-350 before:ease-soft before:content-['']",
+  "hover:-translate-y-[3px] hover:text-beige hover:before:origin-right hover:before:scale-x-100",
+  "focus-visible:text-beige focus-visible:before:origin-right focus-visible:before:scale-x-100",
 ].join(" ");
 
 export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative grid grid-cols-1 justify-items-center gap-4.5 bg-linear-to-t from-[#94364a] via-wine-light to-[#76212f] px-[clamp(20px,5.5vw,96px)] pt-[clamp(104px,13vh,124px)] pb-6.5 text-center text-body leading-[1.6] text-beige nav:grid-cols-[auto_1fr_auto] nav:items-center nav:justify-items-stretch nav:gap-x-[clamp(24px,5vw,90px)] nav:gap-y-6.5 nav:text-start"
+      className="relative grid grid-cols-1 justify-items-center gap-4.5 bg-linear-to-t from-[#fbf1ef] via-[#f4e2de] to-[#ebcdc6] px-[clamp(20px,5.5vw,96px)] pt-[clamp(104px,13vh,124px)] pb-6.5 text-center text-body leading-[1.6] text-ink nav:grid-cols-[auto_1fr_auto] nav:items-center nav:justify-items-stretch nav:gap-x-[clamp(24px,5vw,90px)] nav:gap-y-6.5 nav:text-start"
     >
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 -top-px h-19 drop-shadow-[0_3px_3px_rgb(40_10_17/0.45)]"
+        className="absolute inset-x-0 -top-px h-19 drop-shadow-[0_0_0.7px_rgb(74_42_24/0.6)] drop-shadow-[0_3px_3px_rgb(74_42_24/0.3)]"
         style={{ background: fringe }}
       />
 
@@ -51,7 +51,7 @@ export function Footer() {
           width={589}
           height={424}
           sizes="170px"
-          className="w-[clamp(120px,11vw,170px)] brightness-0 invert-[.95] sepia-[.25]"
+          className="w-[clamp(120px,11vw,170px)]"
         />
       </Link>
 
@@ -68,7 +68,7 @@ export function Footer() {
         <bdi className="block text-h3 leading-[1.4] font-extrabold">athar-waten</bdi>
       </p>
 
-      <small className="col-span-full text-center text-note text-rose">
+      <small className="col-span-full text-center text-note text-olive">
         بعض صور الموقع توضيحية ومولّدة بالذكاء الاصطناعي. © 2026 أثر وطن
       </small>
     </footer>

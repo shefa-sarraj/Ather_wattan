@@ -20,7 +20,7 @@ const links = [
 const isCurrent = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
-// الهيدر البرجندي المتدرّج. بأول الرئيسية بيكون شفاف فوق صورة البداية، كأنه جزء منها، وبيرجع برجندي لما الزائر ينزل.
+// الهيدر بتدرّج برجندي فاتح كثير (وردي)، والشعار برجندي. بأول الرئيسية بيكون شفاف فوق صورة البداية، كأنه جزء منها، وبيرجع لونه لما الزائر ينزل.
 // الشرّابة بتتعلّق تحت الصفحة الحالية، بتلحق الرابط اللي بيمرّ عليه الزائر،
 // وبتنسحب لما ينزل بالصفحة. على الجوال بتتعلّق تحت زر القائمة.
 // user: الزائر الداخل (من الجلسة عالسيرفر)، لروابط الدخول والخروج.
@@ -91,7 +91,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
     >
       <span
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-b from-[#94364a] via-wine-light to-[#76212f] transition-opacity duration-400 after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-beige group-data-hero/head:opacity-0"
+        className="absolute inset-0 -z-10 bg-linear-to-b from-[#fbf1ef] via-[#f4e2de] to-[#ebcdc6] transition-opacity duration-400 after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-beige group-data-hero/head:opacity-0"
       />
       <a
         href="#main"
@@ -102,7 +102,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
 
       <div className="grid min-h-21 grid-cols-[auto_1fr] items-center gap-x-5 px-[clamp(20px,5.5vw,96px)] nav:min-h-24 nav:gap-[clamp(18px,2.8vw,44px)]">
         <Link ref={brand} href="/" className="block" {...followers}>
-          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="128px" priority className="w-21 brightness-0 invert-[.95] sepia-[.25] nav:w-32" />
+          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="128px" priority className="w-21 transition-[filter] duration-400 group-data-hero/head:brightness-0 group-data-hero/head:invert-[.95] group-data-hero/head:sepia-[.25] nav:w-32" />
         </Link>
 
         <button
@@ -111,7 +111,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}
-          className={`${button("lightQuiet", "small")} justify-self-end nav:hidden`}
+          className={`${button(overHero ? "lightQuiet" : "quiet", "small")} justify-self-end nav:hidden`}
         >
           {open ? "إغلاق" : "القائمة"}
         </button>
@@ -125,7 +125,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
             // أي رابط بالقائمة بيسكّرها
             if ((event.target as Element).closest("a, button")) setOpen(false);
           }}
-          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100vh-84px)] overflow-y-auto bg-wine-light px-[clamp(20px,4vw,56px)] pt-1.5 pb-6 nav:static nav:block nav:max-h-none nav:overflow-visible nav:bg-transparent nav:p-0`}
+          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100vh-84px)] overflow-y-auto bg-[#f4e2de] px-[clamp(20px,4vw,56px)] pt-1.5 pb-6 nav:static nav:block nav:max-h-none nav:overflow-visible nav:bg-transparent nav:p-0`}
         >
           <ul className="flex flex-col nav:flex-row nav:items-center nav:gap-[clamp(18px,2.8vw,44px)]">
             {links.map(({ href, label }, i) => (
@@ -144,7 +144,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
               <AccountLinks user={user} followers={followers} />
             </Suspense>
             <li className="mt-4 nav:mt-0">
-              <a href="#contact" className={`${button(overHero ? "lightQuiet" : "light", "small")} flex text-lead! nav:inline-flex`} {...followers}>
+              <a href="#contact" className={`${button(overHero ? "lightQuiet" : "primary", "small")} flex text-lead! nav:inline-flex`} {...followers}>
                 تواصل معنا
               </a>
             </li>
