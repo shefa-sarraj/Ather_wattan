@@ -102,7 +102,7 @@ export function Header({ user }: { user: Promise<User | null> }) {
 
       <div className="grid min-h-21 grid-cols-[auto_1fr] items-center gap-x-5 px-[clamp(20px,5.5vw,96px)] nav:min-h-24 nav:gap-[clamp(18px,2.8vw,44px)]">
         <Link ref={brand} href="/" className="block" {...followers}>
-          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="128px" priority className="w-21 transition-[filter] duration-400 group-data-hero/head:brightness-0 group-data-hero/head:invert-[.95] group-data-hero/head:sepia-[.25] nav:w-32" />
+          <Image src="/images/logos.png" alt="أثر وطن" width={589} height={424} sizes="88px" priority className="w-20 transition-[filter] duration-400 group-data-hero/head:brightness-0 group-data-hero/head:invert-[.95] group-data-hero/head:sepia-[.25] nav:w-22" />
         </Link>
 
         <button
