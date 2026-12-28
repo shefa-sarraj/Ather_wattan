@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="https://athar-wattan.onrender.com"><img src="./docs/readme/banner.svg" width="100%" alt="Ather Wattan: Palestinian heritage, displayed like a museum. Screenshots of the home page on a laptop and of the Dome of the Rock page on a phone." /></a>
+  <a href="https://ather-wattan.vercel.app"><img src="./docs/readme/banner.svg" width="100%" alt="Ather Wattan: Palestinian heritage, displayed like a museum. Screenshots of the home page on a laptop and of the Dome of the Rock page on a phone." /></a>
 </p>
 
 <p align="center">
-  <a href="https://athar-wattan.onrender.com"><img src="https://img.shields.io/badge/Visit%20the%20site-Live%20demo-1B2A4A?style=for-the-badge&labelColor=681228" alt="Visit the live site" /></a>
+  <a href="https://ather-wattan.vercel.app"><img src="https://img.shields.io/badge/Visit%20the%20site-Live%20demo-1B2A4A?style=for-the-badge&labelColor=681228" alt="Visit the live site" /></a>
 </p>
 
 <p align="center">
-  <img src="./docs/readme/about.svg" width="100%" alt="About: Ather Wattan walks visitors through Palestinian heritage as if they were in a museum: 16 cities, 9 landmarks on an old map, and a wall of shared heritage. Stack: PHP 8, PostgreSQL, MySQL, JavaScript, CSS, PDO, Docker, Render, Aiven." />
+  <img src="./docs/readme/about.svg" width="100%" alt="About: Ather Wattan walks visitors through Palestinian heritage as if they were in a museum: 16 cities, 9 landmarks on an old map, and a wall of shared heritage. Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL, Vercel, Aiven, Playwright." />
 </p>
 
 <p align="center">
@@ -15,22 +15,22 @@
 </p>
 
 <p align="center">
-  <a href="https://athar-wattan.onrender.com"><img src="./docs/readme/page-01.svg" width="100%" alt="Page 01, The entrance: a burgundy hero opens the visit, then doors lead to cities, landmarks and stories." /></a>
+  <a href="https://ather-wattan.vercel.app"><img src="./docs/readme/page-01.svg" width="100%" alt="Page 01, The entrance: a burgundy hero opens the visit, then doors lead to cities, landmarks and stories." /></a>
 </p>
 <p align="center">
-  <a href="https://athar-wattan.onrender.com/city.php"><img src="./docs/readme/page-02.svg" width="100%" alt="Page 02, The city gate: pick a key from the wooden board and the stone gate opens onto the city." /></a>
+  <a href="https://ather-wattan.vercel.app/cities"><img src="./docs/readme/page-02.svg" width="100%" alt="Page 02, The city gate: pick a key from the wooden board and the stone gate opens onto the city." /></a>
 </p>
 <p align="center">
-  <a href="https://athar-wattan.onrender.com/about.php?id=1"><img src="./docs/readme/page-03.svg" width="100%" alt="Page 03, The city book: every city is an old book whose leather tabs open its story, food, heritage and tales." /></a>
+  <a href="https://ather-wattan.vercel.app/cities/1"><img src="./docs/readme/page-03.svg" width="100%" alt="Page 03, The city book: every city is an old book whose leather tabs open its story, food, heritage and tales." /></a>
 </p>
 <p align="center">
-  <a href="https://athar-wattan.onrender.com/landmarks.php"><img src="./docs/readme/page-04.svg" width="100%" alt="Page 04, The old map: landmarks stand as models on an aged map of Palestine." /></a>
+  <a href="https://ather-wattan.vercel.app/landmarks"><img src="./docs/readme/page-04.svg" width="100%" alt="Page 04, The old map: landmarks stand as models on an aged map of Palestine." /></a>
 </p>
 <p align="center">
-  <a href="https://athar-wattan.onrender.com/landmark.php?id=dome-of-the-rock"><img src="./docs/readme/page-05.svg" width="100%" alt="Page 05, The scroll: each landmark unrolls as a manuscript with its model, its story and its photos." /></a>
+  <a href="https://ather-wattan.vercel.app/landmarks/dome-of-the-rock"><img src="./docs/readme/page-05.svg" width="100%" alt="Page 05, The scroll: each landmark unrolls as a manuscript with its model, its story and its photos." /></a>
 </p>
 <p align="center">
-  <a href="https://athar-wattan.onrender.com/login.php"><img src="./docs/readme/page-06.svg" width="100%" alt="Page 06, The door: the door stays shut until sign-in works, then the key turns and it lets you in." /></a>
+  <a href="https://ather-wattan.vercel.app/login"><img src="./docs/readme/page-06.svg" width="100%" alt="Page 06, The door: the door stays shut until sign-in works, then the key turns and it lets you in." /></a>
 </p>
 
 ## Run it locally
@@ -56,7 +56,7 @@ UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
 
 ## Deploy
 
-The site runs on Vercel. Give the project three environment values: `DATABASE_URL`, `SESSION_SECRET`, and `BLOB_READ_WRITE_TOKEN` (from a Vercel Blob store, where shared photos are kept). Old PHP links such as `about.php?id=1` redirect to the new pages.
+The site runs on Vercel. Give the project `DATABASE_URL` and connect a Vercel Blob store, which adds `BLOB_READ_WRITE_TOKEN` for shared photos. `SESSION_SECRET` is optional: without it the sign-in key is derived from `DATABASE_URL`. Old PHP links such as `about.php?id=1` redirect to the new pages.
 
 The earlier PHP version of the site is kept in the `php` branch.
 
