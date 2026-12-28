@@ -11,10 +11,14 @@ export type User = { id: number; name: string; role: "user" | "admin" };
 const COOKIE = "athar_session";
 const WEEK = 7 * 24 * 60 * 60;
 
+// المفتاح من SESSION_SECRET إذا انحط. بلاه بنطلّعه من رابط قاعدة البيانات، لأنه كمان سري
+// وما حدا بيعرفه غير الاستضافة. تغيير كلمة سر القاعدة بيطلّع الكل من حساباتهم مرة وحدة.
 function secret() {
   const value = process.env.SESSION_SECRET;
-  if (!value || value.length < 32) throw new Error("SESSION_SECRET is missing or shorter than 32 characters (see .env.example)");
-  return value;
+  if (value && value.length >= 32) return value;
+  const db = process.env.DATABASE_URL;
+  if (!db) throw new Error("SESSION_SECRET or DATABASE_URL is needed to sign sessions (see .env.example)");
+  return createHmac("sha256", db).update("athar-session").digest("base64url");
 }
 
 const sign = (body: string) => createHmac("sha256", secret()).update(body).digest("base64url");
