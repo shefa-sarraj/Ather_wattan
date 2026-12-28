@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://ather-wattan.vercel.app"><img src="https://img.shields.io/badge/Visit%20the%20site-Live%20demo-1B2A4A?style=for-the-badge&labelColor=681228" alt="Visit the live site" /></a>
+  <a href="https://github.com/shefa-sarraj/Ather_wattan/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/shefa-sarraj/Ather_wattan/tests.yml?branch=main&style=for-the-badge&label=Tests&labelColor=681228&color=1B2A4A" alt="Tests" /></a>
 </p>
 
 <p align="center">
@@ -33,6 +34,21 @@
   <a href="https://ather-wattan.vercel.app/login"><img src="./docs/readme/page-06.svg" width="100%" alt="Page 06, The door: the door stays shut until sign-in works, then the key turns and it lets you in." /></a>
 </p>
 
+<p align="center">
+  <img src="./docs/readme/gate.gif" width="100%" alt="Signing in: the wooden door stays shut until the email and password are right, then it swings open and leads to the home page." />
+</p>
+<p align="center"><sub>The door opens only when sign-in succeeds.</sub></p>
+
+## What I built
+
+- **A museum, not a template.** Every page is an old object you use: a key board and a stone gate for cities, a leather book for each city, an aged map for landmarks, a scroll for each one, a wooden door for sign-in. All drawn with CSS and SVG, with no UI kit.
+- **Arabic first.** Right to left and mobile first, with one type scale from phone to laptop.
+- **Accessible.** Lighthouse gives 100 for accessibility, best practices and SEO, and every push checks 10 pages against WCAG 2.2 AA with axe, plus keyboard use.
+- **Moved from PHP to Next.js without losing anything.** Old accounts still sign in (same bcrypt hashes) and old links such as `about.php?id=1` still land on the right page.
+- **Server first.** Pages are rendered on the server; only the animations run in the browser.
+- **Reviewed contributions.** Visitors share their own heritage, an admin publishes it, and large photos are shrunk in the browser before upload.
+- **Tested on every push.** 66 checks in Chrome on a laptop and a phone, including a full visit from sign-up to an approved share.
+
 ## Run it locally
 
 It needs Node.js 22 or newer and PostgreSQL.
@@ -52,7 +68,7 @@ To make a registered user an admin, who can publish or reject shared heritage:
 UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
 ```
 
-`npm test` builds the site and checks every page in Chrome on a laptop and a phone, including accessibility and a full visit from sign-up to an approved share. It runs only against a local database.
+`npm test` builds the site and checks every page in Chrome on a laptop and a phone, including accessibility and a full visit from sign-up to an approved share. It runs only against a local database. GitHub runs the same tests on every push (`.github/workflows/tests.yml`).
 
 ## Deploy
 
@@ -70,6 +86,7 @@ proxy.ts         old link redirects and the sign-in check for sharing
 public/          images, models and textures
 database/        PostgreSQL tables and content
 e2e/             automatic tests
+.github/         the tests GitHub runs on every push
 docs/readme/     the cards on this page
 ```
 

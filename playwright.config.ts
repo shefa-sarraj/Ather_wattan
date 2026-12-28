@@ -1,8 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
+import { existsSync } from "node:fs";
 
 // الفحص التلقائي: بيبني الموقع ويشغّله زي ما رح يشتغل عالاستضافة، وبيفحصه بكروم على لابتوب وعلى جوال.
 // التشغيل: npm test  (لازم قاعدة البيانات المحلية تكون شغّالة، شوفي .env.example)
-process.loadEnvFile(".env.local");
+// على جيت هب ما في .env.local: الرابط بيجي من إعدادات الفحص (.github/workflows/tests.yml)
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 const PORT = 3200;
 

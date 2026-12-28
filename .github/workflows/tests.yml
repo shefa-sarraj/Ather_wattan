@@ -1,0 +1,47 @@
+# بيفحص الموقع مع كل تعديل: بيعمل قاعدة بيانات فاضية، بيعبيها بالمدن والمعالم،
+# وبيشغّل نفس فحوصات npm test على كروم (لابتوب وجوال وزيارة كاملة).
+name: Tests
+
+on:
+  push:
+    branches: [main, react]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: athar
+          POSTGRES_DB: athar_wattan
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U athar"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://athar@localhost:5433/athar_wattan?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Load the tables and the content
+        run: |
+          for f in database/postgres.sql database/content.sql; do
+            docker exec -i ${{ job.services.postgres.id }} psql -q -v ON_ERROR_STOP=1 -U athar -d athar_wattan < "$f"
+          done
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm test
